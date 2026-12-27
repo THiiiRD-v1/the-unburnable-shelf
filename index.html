@@ -1,0 +1,2536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#080b14" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Unburnable" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+<title>The Unburnable Pocket Shelf — v4.4.1 Offline Mobile Reader</title>
+<style>
+:root {
+  --bg: #080b14;
+  --panel: #101626;
+  --panel2: #172038;
+  --border: #263354;
+  --gold: #d8b25a;
+  --gold-hi: #f4df9e;
+  --gold-dim: #8f6f2b;
+  --amethyst: #a374ff;
+  --teal: #3ad29f;
+  --warn: #f0b44c;
+  --err: #f26b7a;
+  --text: #eaf0fa;
+  --muted: #93a2c2;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+  --nav-h: 64px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  line-height: 1.48;
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
+}
+
+/* Top App Header */
+.app-header {
+  position: sticky; top: 0; z-index: 30;
+  padding: calc(12px + var(--safe-top)) 16px 12px;
+  background: rgba(8, 11, 20, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-icon {
+  width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+  border: 1px solid rgba(216,178,90,0.45);
+  background: radial-gradient(circle at 50% 35%, #1d254a, #080b14);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: var(--gold-hi); font-size: 0.95rem;
+}
+.brand-txt h1 {
+  margin: 0; font-size: 1.02rem; font-weight: 800; letter-spacing: 0.01em;
+  background: linear-gradient(90deg, var(--gold-hi), var(--gold), var(--amethyst));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.brand-txt .sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+.hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.pill-mini {
+  font-size: 0.68rem; font-weight: 700; padding: 4px 8px; border-radius: 999px;
+  border: 1px solid rgba(58,210,159,0.45); color: var(--teal);
+  background: rgba(58,210,159,0.1); white-space: nowrap;
+}
+.pill-mini.install {
+  border-color: var(--gold); color: #090c14; background: var(--gold); cursor: pointer;
+}
+
+/* Main Content Shell */
+.app-main {
+  max-width: 960px; margin: 0 auto;
+  padding: 14px 14px calc(var(--nav-h) + var(--safe-bot) + 24px);
+}
+.view { display: none; }
+.view.active { display: block; }
+
+/* Bottom Tab Bar (Mobile-First) */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  height: calc(var(--nav-h) + var(--safe-bot));
+  padding: 6px 8px calc(6px + var(--safe-bot));
+  background: rgba(11, 15, 28, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+}
+.nav-btn {
+  background: transparent; border: none; border-radius: 12px;
+  color: var(--muted); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: 0.7rem; font-weight: 600; transition: all 0.15s ease;
+}
+.nav-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.nav-btn.active {
+  color: var(--gold-hi);
+  background: rgba(216,178,90,0.12);
+}
+
+/* Cards & Inputs */
+.card {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 16px; padding: 16px; margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+}
+.card h2 { margin: 0 0 4px; font-size: 1.08rem; color: var(--gold-hi); }
+.card .desc { margin: 0 0 12px; font-size: 0.83rem; color: var(--muted); }
+
+.search-bar {
+  display: flex; gap: 8px; margin-bottom: 14px; align-items: center;
+}
+.search-bar input {
+  flex: 1; padding: 11px 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--panel); color: var(--text);
+  font-size: 0.9rem;
+}
+.search-bar input:focus { outline: none; border-color: var(--gold); }
+
+/* Pocket Bookshelf Grid */
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .shelf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
+@media (min-width: 900px) {
+  .shelf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.book-card {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+  cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease;
+  position: relative;
+}
+.book-card:active { transform: scale(0.98); }
+.book-card:hover { border-color: var(--gold-dim); }
+.book-cover-wrap {
+  position: relative; aspect-ratio: 1 / 1; background: #05070e; overflow: hidden;
+}
+.book-cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.trust-tag {
+  position: absolute; top: 7px; left: 7px;
+  font-size: 0.63rem; font-weight: 800; letter-spacing: 0.03em;
+  padding: 3px 7px; border-radius: 999px; backdrop-filter: blur(8px);
+}
+.trust-tag.pinned { background: rgba(16, 46, 38, 0.88); color: #6ef0c2; border: 1px solid rgba(58,210,159,0.65); }
+.trust-tag.self { background: rgba(45, 34, 14, 0.88); color: #f7d279; border: 1px solid rgba(240,180,76,0.6); }
+.trust-tag.unver { background: rgba(55, 22, 30, 0.88); color: #ff9eaa; border: 1px solid rgba(242,107,122,0.6); }
+.book-del {
+  position: absolute; top: 6px; right: 6px; width: 26px; height: 26px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(8,11,20,0.78); color: #dbe3f5; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.book-info { padding: 10px 10px 11px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.book-title {
+  font-size: 0.86rem; font-weight: 700; color: #fff;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.book-author { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prog-track {
+  margin-top: auto; padding-top: 7px;
+}
+.prog-bar-bg {
+  height: 4px; border-radius: 99px; background: #1e2946; overflow: hidden;
+}
+.prog-bar-fill {
+  height: 100%; background: linear-gradient(90deg, var(--gold), var(--amethyst)); border-radius: 99px;
+}
+.prog-lbl { font-size: 0.68rem; color: var(--muted); margin-top: 3px; display: flex; justify-content: space-between; }
+
+.empty-shelf {
+  text-align: center; padding: 34px 18px;
+  background: linear-gradient(145deg, rgba(22,31,53,0.72), rgba(16,22,38,0.85));
+  border: 1px dashed var(--border); border-radius: 18px;
+}
+.empty-shelf h3 { margin: 8px 0 6px; color: var(--gold-hi); font-size: 1.08rem; }
+.empty-shelf p { margin: 0 auto 16px; max-width: 380px; font-size: 0.84rem; color: var(--muted); }
+
+/* Dropzone & Buttons */
+.dropzone {
+  border: 2px dashed var(--border); border-radius: 14px;
+  padding: 24px 14px; text-align: center; cursor: pointer;
+  background: rgba(216,178,90,0.03); position: relative; transition: all 0.15s ease;
+}
+.dropzone:hover, .dropzone.drag { border-color: var(--gold); background: rgba(216,178,90,0.08); }
+.dropzone input[type=file] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+.dz-title { font-weight: 700; font-size: 0.96rem; color: var(--gold-hi); }
+.dz-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+.file-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 999px; font-size: 0.76rem;
+  background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+}
+.chip button {
+  background: none; border: none; color: var(--err); cursor: pointer; font-weight: 700; font-size: 0.95rem; padding: 0 2px;
+}
+
+.field { display: flex; flex-direction: column; gap: 5px; margin-top: 11px; }
+.field label { font-size: 0.78rem; font-weight: 600; color: #c7d2e8; }
+.field input[type=text], .field input[type=password], .field input[type=number], .field select, .field textarea {
+  width: 100%; padding: 11px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: #0a0f1d; color: var(--text);
+  font-family: inherit; font-size: 0.9rem;
+}
+.field textarea { min-height: 96px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--gold); }
+.row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+
+.btn {
+  padding: 12px 18px; border-radius: 12px; border: 1px solid var(--gold);
+  background: linear-gradient(135deg, #d8b25a, #a67b26); color: #090c14;
+  font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: all 0.14s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn:active { transform: scale(0.98); }
+.btn.full { width: 100%; }
+.btn.secondary { background: var(--panel2); color: var(--text); border-color: var(--border); font-weight: 600; }
+.btn.teal { background: rgba(58,210,159,0.14); color: #6ef0c2; border-color: rgba(58,210,159,0.5); font-weight: 700; }
+.btn.small { padding: 7px 12px; font-size: 0.78rem; border-radius: 9px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; align-items: center; }
+
+.pin-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  margin-top: 12px; padding: 10px 12px; border-radius: 12px;
+  background: rgba(163,116,255,0.08); border: 1px solid rgba(163,116,255,0.28);
+  font-size: 0.8rem;
+}
+.pin-bar.active { background: rgba(58,210,159,0.10); border-color: rgba(58,210,159,0.45); }
+.pin-bar .ptxt b { display: block; color: var(--gold-hi); font-size: 0.82rem; }
+.pin-bar .ptxt span { color: var(--muted); font-size: 0.73rem; }
+
+details.adv-drawer {
+  margin-top: 11px; border: 1px solid var(--border); border-radius: 12px;
+  background: rgba(8,11,20,0.5); padding: 9px 12px;
+}
+details.adv-drawer summary {
+  cursor: pointer; font-size: 0.82rem; font-weight: 600; color: var(--muted); user-select: none;
+}
+
+.status {
+  margin-top: 12px; padding: 11px 13px; border-radius: 11px;
+  font-size: 0.83rem; display: none; white-space: pre-wrap; word-break: break-word;
+}
+.status.show { display: block; }
+.status.info { background: rgba(62,201,176,0.1); border: 1px solid rgba(62,201,176,0.38); color: #bff7eb; }
+.status.ok { background: rgba(58,210,159,0.12); border: 1px solid rgba(58,210,159,0.5); color: #bff7e0; }
+.status.warn { background: rgba(240,180,76,0.11); border: 1px solid rgba(240,180,76,0.48); color: #fce3b5; }
+.status.err { background: rgba(242,107,122,0.12); border: 1px solid rgba(242,107,122,0.5); color: #ffc5cc; }
+
+.audit-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pill {
+  padding: 4px 9px; border-radius: 8px; font-size: 0.73rem; font-weight: 700;
+  background: var(--panel2); border: 1px solid var(--border);
+}
+.pill.pass { border-color: rgba(58,210,159,0.55); color: var(--teal); background: rgba(58,210,159,0.1); }
+.pill.warn { border-color: rgba(240,180,76,0.55); color: var(--warn); background: rgba(240,180,76,0.1); }
+.pill.fail { border-color: rgba(242,107,122,0.55); color: var(--err); background: rgba(242,107,122,0.1); }
+.pill.gold { border-color: rgba(216,178,90,0.55); color: var(--gold-hi); background: rgba(216,178,90,0.1); }
+
+pre.raw-out {
+  margin-top: 10px; padding: 12px; border-radius: 11px;
+  background: #060911; border: 1px solid var(--border);
+  color: #dce4f5; font-size: 0.78rem; max-height: 360px; overflow: auto;
+  white-space: pre-wrap; word-break: break-word; display: none;
+}
+pre.raw-out.show { display: block; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }
+
+/* Forge sub-tabs */
+.seg-bar {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  padding: 4px; border-radius: 12px; background: #0a0f1d; border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.seg-bar button {
+  padding: 8px 6px; border: none; border-radius: 9px; background: transparent;
+  color: var(--muted); font-weight: 700; font-size: 0.78rem; cursor: pointer;
+}
+.seg-bar button.active { background: rgba(216,178,90,0.2); color: var(--gold-hi); }
+.forge-pane { display: none; }
+.forge-pane.active { display: block; }
+.plate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
+.plate-card {
+  background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center;
+}
+.plate-card img { width: 100%; max-height: 170px; object-fit: contain; border-radius: 8px; background: #05070e; margin-bottom: 6px; }
+.plate-card .pmeta { font-size: 0.73rem; color: var(--muted); margin-bottom: 7px; word-break: break-word; }
+
+/* FULL-SCREEN MOBILE E-READER OVERLAY */
+.reader-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; flex-direction: column;
+  background: #0b0f1a; color: #e6e2d8;
+}
+.reader-overlay.open { display: flex; }
+.reader-overlay.theme-oled { background: #000000; color: #dedad0; }
+.reader-overlay.theme-night { background: #0c101b; color: #e5e1d6; }
+.reader-overlay.theme-sepia { background: #f5ecd8; color: #2b2116; }
+.reader-overlay.theme-paper { background: #ffffff; color: #1a1e24; }
+
+.reader-top {
+  padding: calc(10px + var(--safe-top)) 12px 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border-bottom: 1px solid rgba(130, 145, 175, 0.22);
+  background: inherit; flex-shrink: 0;
+}
+.reader-top-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.r-icon-btn {
+  padding: 7px 10px; border-radius: 9px; border: 1px solid rgba(130,145,175,0.3);
+  background: rgba(130,145,175,0.1); color: inherit; font-weight: 700; font-size: 0.8rem;
+  cursor: pointer; flex-shrink: 0;
+}
+.reader-title-wrap { min-width: 0; }
+.reader-title-wrap .rt {
+  font-size: 0.88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.reader-title-wrap .rs {
+  font-size: 0.68rem; opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.reader-top-right { display: flex; gap: 6px; flex-shrink: 0; }
+.reader-prog-bar { height: 3px; background: rgba(130,145,175,0.18); flex-shrink: 0; }
+.reader-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--amethyst)); transition: width 0.1s linear; }
+
+.reader-scroll {
+  flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 22px min(6vw, 48px) calc(48px + var(--safe-bot));
+}
+.reader-content {
+  max-width: 680px; margin: 0 auto;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  font-size: 18px; line-height: 1.78;
+}
+.reader-content h3.chapter-head {
+  margin: 28px 0 14px; font-size: 1.2em; letter-spacing: 0.03em;
+  border-bottom: 1px solid rgba(180,150,90,0.32); padding-bottom: 6px;
+}
+.reader-content p { margin: 0 0 1.05em; text-align: left; }
+
+/* Slide-up Modal Sheet (Chapters & Typography) */
+.sheet-backdrop {
+  position: fixed; inset: 0; z-index: 120;
+  background: rgba(0,0,0,0.62); display: none; align-items: flex-end; justify-content: center;
+}
+.sheet-backdrop.open { display: flex; }
+.sheet {
+  width: 100%; max-width: 560px; max-height: 75dvh;
+  background: #121829; color: var(--text);
+  border-top: 1px solid var(--border); border-radius: 18px 18px 0 0;
+  padding: 16px 16px calc(18px + var(--safe-bot));
+  display: flex; flex-direction: column; gap: 12px;
+}
+.sheet-hdr { display: flex; align-items: center; justify-content: space-between; }
+.sheet-hdr h3 { margin: 0; font-size: 1rem; color: var(--gold-hi); }
+.chapter-list { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.chapter-item {
+  text-align: left; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: #0c1120; color: var(--text);
+  font-size: 0.85rem; cursor: pointer;
+}
+.chapter-item:hover { border-color: var(--gold); }
+.theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.theme-btn {
+  padding: 10px; border-radius: 10px; border: 2px solid var(--border);
+  font-weight: 700; font-size: 0.82rem; cursor: pointer;
+}
+.theme-btn.active { border-color: var(--gold); }
+
+.guide-sec h3 { color: var(--gold-hi); margin: 14px 0 5px; font-size: 0.94rem; }
+.guide-sec p, .guide-sec li { color: #cbd5eb; font-size: 0.83rem; }
+.guide-sec ul { padding-left: 18px; margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand-row">
+    <div class="brand-icon" aria-hidden="true">∃!</div>
+    <div class="brand-txt">
+      <h1>Unburnable Pocket Shelf</h1>
+      <div class="sub">v4.4.1 Offline Reader &amp; Pixel Vault</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <span class="pill-mini" id="offline-pill">100% Offline</span>
+    <button class="pill-mini install" id="btn-install-pwa" style="display:none;">Install App</button>
+  </div>
+</header>
+
+<main class="app-main">
+  <!-- ==================== VIEW 1: MY POCKET SHELF ==================== -->
+  <section id="view-shelf" class="view active">
+    <div class="search-bar">
+      <input type="text" id="shelf-search" placeholder="Search saved books on this device..." autocomplete="off" />
+      <button class="btn small" id="btn-go-unlock">+ Add</button>
+    </div>
+
+    <div id="shelf-empty" class="empty-shelf">
+      <div style="font-size:2.2rem;">📚✨</div>
+      <h3>Your Pocket Shelf Is Ready</h3>
+      <p>Import any lossless <b>.png</b> book plate (or any 2 plates of a 2-of-3 Flagship Triptych) from your phone's <b>Files / Downloads</b>. Books stay saved locally on your device — zero servers, 100% readable in Airplane Mode.</p>
+      <button class="btn" id="btn-empty-add">Unlock Your First PNG Plate</button>
+    </div>
+
+    <div class="shelf-grid" id="shelf-grid"></div>
+  </section>
+
+  <!-- ==================== VIEW 2: UNLOCK PLATES / PORTRAITS ==================== -->
+  <section id="view-unlock" class="view">
+    <div class="card">
+      <h2>Unlock PNG Plate(s) or Living Portrait</h2>
+      <p class="desc">Uses a <b>Pure-JS Raw PNG Decoder</b> (bypasses mobile browser color-space drift on iPhone &amp; Android) + <b>v4.4 Unified Scan-All</b> verification.</p>
+
+      <div class="dropzone" id="dz-unlock">
+        <input type="file" id="in-unlock-files" accept="image/png,image/*" multiple />
+        <div class="dz-title">Tap to Choose PNG Plate(s) from Phone</div>
+        <div class="dz-sub">Select 1 Single-Plate, any 2 of a 2-of-3 Triptych, or a Living Portrait (.png)</div>
+      </div>
+      <div class="file-chips" id="unlock-chips"></div>
+
+      <!-- 1-Tap First Edition Publisher Key Pin -->
+      <div class="pin-bar" id="pin-bar">
+        <div class="ptxt">
+          <b id="pin-bar-title">Publisher Key Pin: Off (Unpinned)</b>
+          <span id="pin-bar-sub">Tap to pin The Unburnable Shelf First Edition Ed25519 key</span>
+        </div>
+        <button class="btn small teal" id="btn-toggle-fe-pin" type="button">Pin 1st Ed. Key</button>
+      </div>
+
+      <details class="adv-drawer" id="adv-unlock-drawer">
+        <summary>Advanced: Passphrase, Custom Key Pin &amp; Manifest Replay Pin (Living Portraits)</summary>
+        <div class="field">
+          <label for="unlock-pass">Passphrase (blank for Open-Access Shelf books)</label>
+          <input type="password" id="unlock-pass" placeholder="Leave blank for public books" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="unlock-vkey">Pinned Publisher / Author Key (AEYES-VK-...)</label>
+          <input type="text" id="unlock-vkey" class="mono" placeholder="AEYES-VK-..." autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="unlock-manifest">Optional Replay Pin (64-hex Manifest SHA-256)</label>
+          <input type="text" id="unlock-manifest" class="mono" placeholder="64-character SHA-256 of signed manifest" autocomplete="off" />
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex-wrap:wrap;">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--muted);">
+            <input type="checkbox" id="chk-show-pass" /> Show passphrase
+          </label>
+          <button class="btn secondary small" id="btn-clear-adv" type="button">Clear Pass &amp; Pins</button>
+        </div>
+      </details>
+
+      <div class="btn-row">
+        <button class="btn full" id="btn-unlock">Unlock &amp; Verify Locally</button>
+      </div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn secondary small" id="btn-unlock-clear" type="button">Clear Selected</button>
+        <label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="chk-autosave" checked /> Auto-save unlocked books to Pocket Shelf
+        </label>
+      </div>
+
+      <div class="status" id="unlock-status"></div>
+      <div class="audit-bar" id="unlock-audit"></div>
+
+      <div class="btn-row" id="unlocked-book-actions" style="display:none;">
+        <button class="btn" id="btn-open-unlocked-book">Open Full-Screen Reader</button>
+        <button class="btn secondary small" id="btn-save-unlocked-book">Save to Pocket Shelf</button>
+      </div>
+
+      <div class="btn-row" id="raw-actions" style="display:none;">
+        <button class="btn small" id="btn-copy-raw">Copy Verified Text</button>
+        <button class="btn secondary small" id="btn-download-raw">Export File</button>
+      </div>
+      <pre class="raw-out" id="unlock-raw"></pre>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: FORGE (POWER STUDIO) ==================== -->
+  <section id="view-forge" class="view">
+    <div class="card">
+      <h2>Offline Forge Studio (LSB Matching &plusmn;1)</h2>
+      <p class="desc">Mint your own lossless Single-Plate Books, 2-of-3 Unburnable Shelf Triptychs, or Dual-Key Ghost Vaults 100% locally.</p>
+
+      <div class="seg-bar" id="forge-seg">
+        <button class="active" data-fp="single">Single-Plate</button>
+        <button data-fp="shelf">M-of-N Shelf</button>
+        <button data-fp="ghost">Ghost Vault</button>
+      </div>
+
+      <!-- Forge Pane A: Single-Plate Book / AE1! -->
+      <div class="forge-pane active" id="fp-single">
+        <div class="dropzone" id="dz-single-cover">
+          <input type="file" id="in-single-cover" accept="image/*" />
+          <div class="dz-title">Choose 1 Cover Image</div>
+          <div class="dz-sub" id="single-cover-name">No cover selected</div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Title</label><input type="text" id="sb-title" placeholder="Dracula" /></div>
+          <div class="field"><label>Author</label><input type="text" id="sb-author" placeholder="Bram Stoker" /></div>
+          <div class="field"><label>Year</label><input type="number" id="sb-year" value="1897" /></div>
+        </div>
+        <div class="field"><label>Upload .txt/.md file OR paste below</label><input type="file" id="in-sb-file" /></div>
+        <div class="field"><label>Book Text</label><textarea id="single-text" placeholder="Paste text here..."></textarea></div>
+        <div class="row2">
+          <div class="field"><label>Passphrase (blank = Open Access)</label><input type="password" id="single-pass" autocomplete="off" /></div>
+          <div class="field"><label>Optional Ed25519 Signing Key (AEYES-SK-...)</label><input type="text" id="sb-sign-sk" class="mono" autocomplete="off" /></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary small" id="btn-gen-key-single" type="button">Generate Keypair</button>
+          <label style="font-size:0.78rem;color:var(--muted);"><input type="checkbox" id="sb-strip-pg" checked /> Strip Gutenberg</label>
+          <label style="font-size:0.78rem;color:var(--muted);"><input type="checkbox" id="single-upscale" checked /> Auto-upscale</label>
+        </div>
+        <div class="status" id="single-key-out"></div>
+        <div class="btn-row"><button class="btn full" id="btn-mint-single">Mint Single-Plate PNG</button></div>
+        <div class="status" id="single-status"></div>
+        <div class="plate-grid" id="single-output"></div>
+      </div>
+
+      <!-- Forge Pane B: M-of-N Shelf -->
+      <div class="forge-pane" id="fp-shelf">
+        <div class="dropzone" id="dz-shelf-covers">
+          <input type="file" id="in-shelf-covers" accept="image/*" multiple />
+          <div class="dz-title">Choose N Cover Images (e.g. 3 Paintings)</div>
+          <div class="dz-sub">Select 2 to 6 cover images</div>
+        </div>
+        <div class="file-chips" id="shelf-cover-chips"></div>
+        <div class="row2">
+          <div class="field"><label>Title</label><input type="text" id="sh-title" placeholder="Frankenstein" /></div>
+          <div class="field"><label>Author</label><input type="text" id="sh-author" placeholder="Mary Shelley" /></div>
+          <div class="field"><label>Year</label><input type="number" id="sh-year" value="1818" /></div>
+          <div class="field"><label>Threshold M (&ge;2)</label><input type="number" id="sh-m" value="2" min="2" max="6" /></div>
+        </div>
+        <div class="field"><label>Upload .txt/.md file OR paste below</label><input type="file" id="in-sh-file" /></div>
+        <div class="field"><label>Book Text</label><textarea id="sh-text" placeholder="Paste text here..."></textarea></div>
+        <div class="row2">
+          <div class="field"><label>Passphrase (blank = Open Access)</label><input type="password" id="sh-pass" autocomplete="off" /></div>
+          <div class="field"><label>Publisher Signing Key (AEYES-SK-...)</label><input type="text" id="sh-sign-sk" class="mono" autocomplete="off" /></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary small" id="btn-gen-key-shelf" type="button">Generate Keypair</button>
+          <label style="font-size:0.78rem;color:var(--muted);"><input type="checkbox" id="sh-strip-pg" checked /> Strip Gutenberg</label>
+          <label style="font-size:0.78rem;color:var(--muted);"><input type="checkbox" id="sh-upscale" checked /> Auto-upscale</label>
+        </div>
+        <div class="status" id="shelf-key-out"></div>
+        <div class="btn-row">
+          <button class="btn full" id="btn-mint-shelf">Mint M-of-N Gallery</button>
+          <button class="btn secondary small" id="btn-dl-sums" style="display:none;">Download SHA256SUMS.txt</button>
+        </div>
+        <div class="status" id="shelf-status"></div>
+        <div class="plate-grid" id="shelf-output"></div>
+      </div>
+
+      <!-- Forge Pane C: Dual-Key Ghost Vault -->
+      <div class="forge-pane" id="fp-ghost">
+        <div class="dropzone" id="dz-ghost-cover">
+          <input type="file" id="in-ghost-cover" accept="image/*" />
+          <div class="dz-title">Choose 1 Cover Image</div>
+          <div class="dz-sub" id="ghost-cover-name">No cover selected</div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Layer A Passphrase</label><input type="password" id="gv-pass-a" autocomplete="off" />
+            <label style="margin-top:6px;">Layer A Text</label><textarea id="gv-text-a" placeholder="Independent Layer A note..."></textarea>
+          </div>
+          <div class="field">
+            <label>Layer B Passphrase</label><input type="password" id="gv-pass-b" autocomplete="off" />
+            <label style="margin-top:6px;">Layer B Text</label><textarea id="gv-text-b" placeholder="Independent Layer B note..."></textarea>
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn full" id="btn-mint-ghost">Mint Dual-Key Ghost Vault PNG</button></div>
+        <div class="status" id="ghost-status"></div>
+        <div class="plate-grid" id="ghost-output"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: AUDIT & MOBILE GUIDE ==================== -->
+  <section id="view-audit" class="view">
+    <div class="card guide-sec">
+      <h2>v4.4 Offline Audit &amp; Mobile Field Guide</h2>
+      <p><b>Zero-Server Architecture:</b> Every cryptographic check — Pure-JS Raw PNG unfiltering, PBKDF2-HMAC-SHA256, HKDF-SHA256, SHA-256/512, RFC 8032 Ed25519 (with small-order rejection), GF(256) Shamir (<code>0x11B</code>), LSB Matching (&plusmn;1), and strict v4.4 anti-forgery verification — executes 100% locally inside your phone.</p>
+
+      <h3>Mobile Tips (iPhone &amp; Android)</h3>
+      <ul>
+        <li><b>Save Plates to Files / Downloads:</b> Keep lossless <code>.png</code> book plates in your phone's Files or Downloads folder (avoid screenshots, SMS/WhatsApp forwarding, or photo-cloud compression).</li>
+        <li><b>True Raw PNG Reading:</b> This app decodes PNG scanlines directly in JavaScript rather than through mobile <code>&lt;canvas&gt;</code>, preventing iOS Display-P3 color-space conversion from corrupting pixel LSBs.</li>
+        <li><b>Install Offline on Home Screen:</b> On iPhone Safari tap <b>Share &rarr; Add to Home Screen</b>; on Android Chrome tap <b>Install App</b>. Once installed, every book saved in <b>My Shelf</b> works in Airplane Mode forever.</li>
+        <li><b>Pin Keys Out-of-Band:</b> Only payloads matching a pinned <code>AEYES-VK-...</code> key show <b>VERIFIED (PINNED)</b>. Unpinned signed items clearly report <b>SELF-SIGNED (SIGNER NOT PINNED)</b>.</li>
+      </ul>
+
+      <div class="btn-row">
+        <button class="btn full" id="btn-selftest">Run 14-Test v4.4 + Raw PNG Self-Test</button>
+      </div>
+      <div class="status" id="selftest-status"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav" role="tablist">
+  <button class="nav-btn active" data-view="shelf">
+    <svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+    <span>Shelf</span>
+  </button>
+  <button class="nav-btn" data-view="unlock">
+    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+    <span>Unlock</span>
+  </button>
+  <button class="nav-btn" data-view="forge">
+    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    <span>Forge</span>
+  </button>
+  <button class="nav-btn" data-view="audit">
+    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+    <span>Audit</span>
+  </button>
+</nav>
+
+<!-- FULL-SCREEN MOBILE E-READER OVERLAY -->
+<div class="reader-overlay theme-night" id="reader-overlay" aria-hidden="true">
+  <div class="reader-top">
+    <div class="reader-top-left">
+      <button class="r-icon-btn" id="btn-reader-back">&larr; Shelf</button>
+      <div class="reader-title-wrap">
+        <div class="rt" id="r-title">Book Title</div>
+        <div class="rs" id="r-sub">Author</div>
+      </div>
+    </div>
+    <div class="reader-top-right">
+      <button class="r-icon-btn" id="btn-reader-chapters" title="Chapters">&#9776;</button>
+      <button class="r-icon-btn" id="btn-reader-style" title="Display Settings">Aa</button>
+      <button class="r-icon-btn" id="btn-reader-export" title="Export .txt">&#8681;</button>
+    </div>
+  </div>
+  <div class="reader-prog-bar"><div class="reader-prog-fill" id="r-prog-fill"></div></div>
+  <div class="reader-scroll" id="r-scroll">
+    <article class="reader-content" id="r-content"></article>
+  </div>
+</div>
+
+<!-- Chapters Sheet -->
+<div class="sheet-backdrop" id="sheet-chapters">
+  <div class="sheet">
+    <div class="sheet-hdr">
+      <h3>Chapters</h3>
+      <button class="r-icon-btn" id="btn-close-chapters">&times;</button>
+    </div>
+    <div class="chapter-list" id="chapter-list"></div>
+  </div>
+</div>
+
+<!-- Typography & Theme Sheet -->
+<div class="sheet-backdrop" id="sheet-style">
+  <div class="sheet">
+    <div class="sheet-hdr">
+      <h3>Reading Display</h3>
+      <button class="r-icon-btn" id="btn-close-style">&times;</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <span style="font-size:0.84rem;color:var(--muted);">Text Size (<span id="lbl-font-px">18</span>px)</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn secondary small" id="btn-font-dec">A&minus;</button>
+        <button class="btn secondary small" id="btn-font-inc">A+</button>
+      </div>
+    </div>
+    <div class="theme-grid" id="theme-grid">
+      <button class="theme-btn" data-theme="theme-oled" style="background:#000;color:#dedad0;">OLED Black</button>
+      <button class="theme-btn active" data-theme="theme-night" style="background:#0c101b;color:#e5e1d6;">Obsidian Night</button>
+      <button class="theme-btn" data-theme="theme-sepia" style="background:#f5ecd8;color:#2b2116;">Warm Parchment</button>
+      <button class="theme-btn" data-theme="theme-paper" style="background:#fff;color:#1a1e24;">Crisp Paper</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================================
+ * THE UNBURNABLE POCKET SHELF — v4.4 Offline Mobile PWA Engine
+ * Pure-JS Raw PNG Decoder + Hardened v4.4 Crypto + IndexedDB Pocket Bookshelf
+ * Zero external dependencies. Zero network calls.
+ * ============================================================================ */
+
+const FIRST_EDITION_VK = "AEYES-VK-406b3819906b9cd69f8a5a06ec8268172438fbc8938c1755af36cd25c1e44ce3";
+const MAX_DECOMPRESSED_BYTES = 32 * 1024 * 1024;
+const MAX_JSON_DEPTH = 64;
+const PBKDF2_ITERS = 100000;
+const TE = new TextEncoder();
+const TD = new TextDecoder("utf-8", { fatal: false });
+const STRICT_HEX_RE = /^[0-9a-fA-F]+$/;
+
+const LP_ALLOWED_TOP_KEYS = new Set(["schema", "tier", "core_sha256", "core", "memory", "wake", "commands", "provenance"]);
+const LP_ALLOWED_MEM_KEYS = new Set(["jump_count", "jumps", "notes"]);
+const LP_ALLOWED_PROV_KEYS = new Set(["scheme", "genesis_vkey", "vkey", "tip_hash", "tip_full_hash", "key_rotation", "chain", "manifest_sig"]);
+const LP_ALLOWED_CHAIN_KEYS = new Set(["n", "harbor", "prev", "hash", "full_hash", "signer_vkey", "sig"]);
+const LP_ALLOWED_ROT_KEYS = new Set(["scheme", "old_vkey", "new_vkey", "at_jump", "prev_tip_full", "reason", "sig_by_old_key"]);
+const LP_ALLOWED_SCHEMAS = new Set(["AEYES_LP_V4.1", "AEYES_LP_V4.2", "AEYES_LP_V4.3"]);
+
+function utf8(s) { return TE.encode(s); }
+function concatBytes(...arrs) {
+  let len = 0;
+  for (const a of arrs) len += a.length;
+  const out = new Uint8Array(len);
+  let off = 0;
+  for (const a of arrs) { out.set(a, off); off += a.length; }
+  return out;
+}
+function bytesToHex(b) {
+  let s = "";
+  for (let i = 0; i < b.length; i++) s += b[i].toString(16).padStart(2, "0");
+  return s;
+}
+function strictHexBytes(h, expectedBytes = null) {
+  if (typeof h !== "string" || !h || (h.length % 2 !== 0) || !STRICT_HEX_RE.test(h)) {
+    throw new Error("Invalid strict hex (whitespace or bad chars rejected)");
+  }
+  const out = new Uint8Array(h.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(h.slice(i * 2, i * 2 + 2), 16);
+  if (expectedBytes !== null && out.length !== expectedBytes) {
+    throw new Error(`Expected ${expectedBytes} bytes of hex, got ${out.length}`);
+  }
+  return out;
+}
+function u32be(n) {
+  const b = new Uint8Array(4);
+  new DataView(b.buffer).setUint32(0, n >>> 0, false);
+  return b;
+}
+function readU32be(b, off) {
+  return new DataView(b.buffer, b.byteOffset + off, 4).getUint32(0, false);
+}
+function bytesEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= (a[i] ^ b[i]);
+  return diff === 0;
+}
+function randomBytes(n) {
+  const b = new Uint8Array(n);
+  for (let off = 0; off < n; off += 65536) {
+    crypto.getRandomValues(b.subarray(off, Math.min(off + 65536, n)));
+  }
+  return b;
+}
+function sanitizeInline(s) {
+  return String(s == null ? "" : s)
+    .replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069\u200E\u200F\u061C]/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function formatBookHtml(raw, joinLines = true) {
+  let s = escapeHtml(raw);
+  s = joinLines ? s.replace(/\n/g, " ") : s.replace(/\n/g, "<br>");
+  // Render classic Project Gutenberg _italicized phrases_ cleanly without mangling snake_case
+  s = s.replace(/(^|[\s(\[\u2014\u2013\-"'\u201c\u2018])_([^_\s][^_]*?[^_\s]|[^_\s])_(?=$|[\s)\].,;:!?\u2014\u2013\-"'\u201d\u2019])/g, "$1<em>$2</em>");
+  return s;
+}
+function canonicalJsonStr(obj, depth = 0) {
+  if (depth > MAX_JSON_DEPTH) throw new Error("JSON nesting depth exceeded safety limit");
+  if (obj === null || obj === undefined) return "null";
+  if (typeof obj === "number") {
+    if (!Number.isFinite(obj)) throw new Error("Non-finite number rejected");
+    return JSON.stringify(obj);
+  }
+  if (typeof obj !== "object") return JSON.stringify(obj);
+  if (Array.isArray(obj)) return "[" + obj.map(x => canonicalJsonStr(x, depth + 1)).join(",") + "]";
+  const keys = Object.keys(obj).sort();
+  return "{" + keys.map(k => JSON.stringify(k) + ":" + canonicalJsonStr(obj[k], depth + 1)).join(",") + "}";
+}
+function canonicalJson(obj) { return utf8(canonicalJsonStr(obj)); }
+
+/** Strict RFC 8259 JSON parser: rejects duplicate keys, NaN/Infinity, and excessive depth. */
+function parseJsonStrict(str) {
+  let i = 0;
+  const n = str.length;
+  function skipWs() { while (i < n && (str[i] === " " || str[i] === "\t" || str[i] === "\r" || str[i] === "\n")) i++; }
+  function parseStr() {
+    if (str[i] !== '"') throw new Error("Expected string at " + i);
+    const start = i++;
+    while (i < n) {
+      const ch = str[i++];
+      if (ch === "\\") { if (i >= n) throw new Error("Unterminated escape"); i++; }
+      else if (ch === '"') return JSON.parse(str.slice(start, i));
+    }
+    throw new Error("Unterminated string");
+  }
+  function parseVal(depth) {
+    if (depth > MAX_JSON_DEPTH) throw new Error("JSON nesting depth exceeded safety limit");
+    skipWs();
+    if (i >= n) throw new Error("Unexpected end of JSON");
+    const ch = str[i];
+    if (ch === '"') return parseStr();
+    if (ch === "{") {
+      i++; skipWs();
+      const seen = Object.create(null);
+      const out = {};
+      if (str[i] === "}") { i++; return out; }
+      while (true) {
+        skipWs();
+        const k = parseStr();
+        if (Object.prototype.hasOwnProperty.call(seen, k)) throw new Error("Duplicate JSON key rejected: " + JSON.stringify(k));
+        skipWs();
+        if (str[i] !== ":") throw new Error("Expected ':' at " + i);
+        i++;
+        const v = parseVal(depth + 1);
+        seen[k] = true; out[k] = v;
+        skipWs();
+        if (str[i] === "}") { i++; return out; }
+        if (str[i] !== ",") throw new Error("Expected ',' or '}' at " + i);
+        i++;
+      }
+    }
+    if (ch === "[") {
+      i++; skipWs();
+      const arr = [];
+      if (str[i] === "]") { i++; return arr; }
+      while (true) {
+        arr.push(parseVal(depth + 1));
+        skipWs();
+        if (str[i] === "]") { i++; return arr; }
+        if (str[i] !== ",") throw new Error("Expected ',' or ']' at " + i);
+        i++;
+      }
+    }
+    const m = str.slice(i).match(/^(true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/);
+    if (!m) throw new Error("Invalid JSON token at " + i);
+    i += m[0].length;
+    const val = JSON.parse(m[0]);
+    if (typeof val === "number" && !Number.isFinite(val)) throw new Error("Non-finite number rejected");
+    return val;
+  }
+  const res = parseVal(0);
+  skipWs();
+  if (i !== n) throw new Error("Trailing characters after JSON");
+  return res;
+}
+
+// ============================================================================
+// 1. PURE-JS SHA-256, HMAC, HKDF, PBKDF2, SHA-512, RFC 8032 Ed25519
+// ============================================================================
+const _K256 = new Uint32Array([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+const _W256 = new Uint32Array(64);
+
+function sha256(msg) {
+  const len = msg.length;
+  const bitLenHi = Math.floor((len * 8) / 0x100000000);
+  const bitLenLo = (len * 8) >>> 0;
+  const padLen = ((len + 9 + 63) & ~63);
+  const buf = new Uint8Array(padLen);
+  buf.set(msg, 0); buf[len] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(padLen - 8, bitLenHi, false);
+  dv.setUint32(padLen - 4, bitLenLo, false);
+  let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+  let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+  for (let off = 0; off < padLen; off += 64) {
+    for (let i = 0; i < 16; i++) _W256[i] = dv.getUint32(off + i * 4, false);
+    for (let i = 16; i < 64; i++) {
+      const w15 = _W256[i - 15], w2 = _W256[i - 2];
+      const s0 = ((w15 >>> 7) | (w15 << 25)) ^ ((w15 >>> 18) | (w15 << 14)) ^ (w15 >>> 3);
+      const s1 = ((w2 >>> 17) | (w2 << 15)) ^ ((w2 >>> 19) | (w2 << 13)) ^ (w2 >>> 10);
+      _W256[i] = (_W256[i - 16] + s0 + _W256[i - 7] + s1) >>> 0;
+    }
+    let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+    for (let i = 0; i < 64; i++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ ((~e) & g);
+      const t1 = (h + S1 + ch + _K256[i] + _W256[i]) >>> 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0;
+      d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+    h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+  }
+  const out = new Uint8Array(32), odv = new DataView(out.buffer);
+  odv.setUint32(0, h0, false); odv.setUint32(4, h1, false); odv.setUint32(8, h2, false); odv.setUint32(12, h3, false);
+  odv.setUint32(16, h4, false); odv.setUint32(20, h5, false); odv.setUint32(24, h6, false); odv.setUint32(28, h7, false);
+  return out;
+}
+function hmacSha256(key, msg) {
+  let k = key.length > 64 ? sha256(key) : key;
+  const ipad = new Uint8Array(64 + msg.length), opad = new Uint8Array(96);
+  ipad.fill(0x36, 0, 64); opad.fill(0x5c, 0, 64);
+  for (let i = 0; i < k.length; i++) { ipad[i] ^= k[i]; opad[i] ^= k[i]; }
+  ipad.set(msg, 64); opad.set(sha256(ipad), 64);
+  return sha256(opad);
+}
+function hkdfSha256(ikm, salt, info, length) {
+  const s = (salt && salt.length) ? salt : new Uint8Array(32);
+  const prk = hmacSha256(s, ikm);
+  const out = new Uint8Array(length);
+  let t = new Uint8Array(0), off = 0, ctr = 1;
+  while (off < length) {
+    t = hmacSha256(prk, concatBytes(t, info, new Uint8Array([ctr])));
+    const take = Math.min(32, length - off);
+    out.set(t.subarray(0, take), off);
+    off += take; ctr++;
+  }
+  return out;
+}
+async function pbkdf2Sha256(passStr, saltStr, iters = PBKDF2_ITERS) {
+  const passBytes = utf8(passStr), saltBytes = utf8(saltStr);
+  if (typeof crypto !== "undefined" && crypto.subtle) {
+    try {
+      const k = await crypto.subtle.importKey("raw", passBytes, "PBKDF2", false, ["deriveBits"]);
+      const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: saltBytes, iterations: iters, hash: "SHA-256" }, k, 256);
+      return new Uint8Array(bits);
+    } catch (_) {}
+  }
+  let u = hmacSha256(passBytes, concatBytes(saltBytes, u32be(1)));
+  const out = new Uint8Array(u);
+  for (let i = 1; i < iters; i++) {
+    u = hmacSha256(passBytes, u);
+    for (let j = 0; j < 32; j++) out[j] ^= u[j];
+  }
+  return out;
+}
+function keystream(key, nonce, length, domain = utf8("aeyes-ctr-v41")) {
+  const out = new Uint8Array(length);
+  const pre = concatBytes(domain, nonce, new Uint8Array(4));
+  const dv = new DataView(pre.buffer, pre.byteOffset + pre.length - 4, 4);
+  let off = 0, ctr = 0;
+  while (off < length) {
+    dv.setUint32(0, ctr >>> 0, false);
+    const blk = hmacSha256(key, pre);
+    const take = Math.min(32, length - off);
+    out.set(blk.subarray(0, take), off);
+    off += take; ctr++;
+  }
+  return out;
+}
+function xorBytes(a, b) {
+  if (a.length !== b.length) throw new Error("XOR length mismatch");
+  const out = new Uint8Array(a.length);
+  for (let i = 0; i < a.length; i++) out[i] = a[i] ^ b[i];
+  return out;
+}
+
+const _M64 = 0xffffffffffffffffn;
+const _K512 = [
+  0x428a2f98d728ae22n,0x7137449123ef65cdn,0xb5c0fbcfec4d3b2fn,0xe9b5dba58189dbbcn,
+  0x3956c25bf348b538n,0x59f111f1b605d019n,0x923f82a4af194f9bn,0xab1c5ed5da6d8118n,
+  0xd807aa98a3030242n,0x12835b0145706fben,0x243185be4ee4b28cn,0x550c7dc3d5ffb4e2n,
+  0x72be5d74f27b896fn,0x80deb1fe3b1696b1n,0x9bdc06a725c71235n,0xc19bf174cf692694n,
+  0xe49b69c19ef14ad2n,0xefbe4786384f25e3n,0x0fc19dc68b8cd5b5n,0x240ca1cc77ac9c65n,
+  0x2de92c6f592b0275n,0x4a7484aa6ea6e483n,0x5cb0a9dcbd41fbd4n,0x76f988da831153b5n,
+  0x983e5152ee66dfabn,0xa831c66d2db43210n,0xb00327c898fb213fn,0xbf597fc7beef0ee4n,
+  0xc6e00bf33da88fc2n,0xd5a79147930aa725n,0x06ca6351e003826fn,0x142929670a0e6e70n,
+  0x27b70a8546d22ffcn,0x2e1b21385c26c926n,0x4d2c6dfc5ac42aedn,0x53380d139d95b3dfn,
+  0x650a73548baf63den,0x766a0abb3c77b2a8n,0x81c2c92e47edaee6n,0x92722c851482353bn,
+  0xa2bfe8a14cf10364n,0xa81a664bbc423001n,0xc24b8b70d0f89791n,0xc76c51a30654be30n,
+  0xd192e819d6ef5218n,0xd69906245565a910n,0xf40e35855771202an,0x106aa07032bbd1b8n,
+  0x19a4c116b8d2d0c8n,0x1e376c085141ab53n,0x2748774cdf8eeb99n,0x34b0bcb5e19b48a8n,
+  0x391c0cb3c5c95a63n,0x4ed8aa4ae3418acbn,0x5b9cca4f7763e373n,0x682e6ff3d6b2b8a3n,
+  0x748f82ee5defb2fcn,0x78a5636f43172f60n,0x84c87814a1f0ab72n,0x8cc702081a6439ecn,
+  0x90befffa23631e28n,0xa4506cebde82bde9n,0xbef9a3f7b2c67915n,0xc67178f2e372532bn,
+  0xca273eceea26619cn,0xd186b8c721c0c207n,0xeada7dd6cde0eb1en,0xf57d4f7fee6ed178n,
+  0x06f067aa72176fban,0x0a637dc5a2c898a6n,0x113f9804bef90daen,0x1b710b35131c471bn,
+  0x28db77f523047d84n,0x32caab7b40c72493n,0x3c9ebe0a15c9bebcn,0x431d67c49c100d4cn,
+  0x4cc5d4becb3e42b6n,0x597f299cfc657e2an,0x5fcb6fab3ad6faecn,0x6c44198c4a475817n
+];
+function _rotr64(x, n) { return ((x >> n) | ((x << (64n - n)) & _M64)) & _M64; }
+function sha512(msg) {
+  const len = msg.length, padLen = ((len + 17 + 127) & ~127);
+  const buf = new Uint8Array(padLen);
+  buf.set(msg, 0); buf[len] = 0x80;
+  let bitLen = BigInt(len) * 8n;
+  for (let i = 0; i < 16; i++) buf[padLen - 1 - i] = Number((bitLen >> BigInt(i * 8)) & 0xffn);
+  let h0 = 0x6a09e667f3bcc908n, h1 = 0xbb67ae8584caa73bn, h2 = 0x3c6ef372fe94f82bn, h3 = 0xa54ff53a5f1d36f1n;
+  let h4 = 0x510e527fade682d1n, h5 = 0x9b05688c2b3e6c1fn, h6 = 0x1f83d9abfb41bd6bn, h7 = 0x5be0cd19137e2179n;
+  const W = new Array(80);
+  for (let off = 0; off < padLen; off += 128) {
+    for (let i = 0; i < 16; i++) {
+      let v = 0n;
+      for (let j = 0; j < 8; j++) v = (v << 8n) | BigInt(buf[off + i * 8 + j]);
+      W[i] = v;
+    }
+    for (let i = 16; i < 80; i++) {
+      const w15 = W[i - 15], w2 = W[i - 2];
+      const s0 = _rotr64(w15, 1n) ^ _rotr64(w15, 8n) ^ (w15 >> 7n);
+      const s1 = _rotr64(w2, 19n) ^ _rotr64(w2, 61n) ^ (w2 >> 6n);
+      W[i] = (W[i - 16] + s0 + W[i - 7] + s1) & _M64;
+    }
+    let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+    for (let i = 0; i < 80; i++) {
+      const S1 = _rotr64(e, 14n) ^ _rotr64(e, 18n) ^ _rotr64(e, 41n);
+      const ch = (e & f) ^ ((~e & _M64) & g);
+      const t1 = (h + S1 + ch + _K512[i] + W[i]) & _M64;
+      const S0 = _rotr64(a, 28n) ^ _rotr64(a, 34n) ^ _rotr64(a, 39n);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) & _M64;
+      h = g; g = f; f = e; e = (d + t1) & _M64;
+      d = c; c = b; b = a; a = (t1 + t2) & _M64;
+    }
+    h0 = (h0 + a) & _M64; h1 = (h1 + b) & _M64; h2 = (h2 + c) & _M64; h3 = (h3 + d) & _M64;
+    h4 = (h4 + e) & _M64; h5 = (h5 + f) & _M64; h6 = (h6 + g) & _M64; h7 = (h7 + h) & _M64;
+  }
+  const hs = [h0, h1, h2, h3, h4, h5, h6, h7], out = new Uint8Array(64);
+  for (let i = 0; i < 8; i++) {
+    let v = hs[i];
+    for (let j = 7; j >= 0; j--) { out[i * 8 + j] = Number(v & 0xffn); v >>= 8n; }
+  }
+  return out;
+}
+
+const ED_P = (1n << 255n) - 19n;
+const ED_L = (1n << 252n) + 27742317777372353535851937790883648493n;
+function _mod(a, m = ED_P) { const r = a % m; return r >= 0n ? r : r + m; }
+function _modPow(base, exp, m = ED_P) {
+  let res = 1n, b = _mod(base, m), e = exp;
+  while (e > 0n) { if (e & 1n) res = (res * b) % m; b = (b * b) % m; e >>= 1n; }
+  return res;
+}
+function _modInv(a, m = ED_P) { return _modPow(a, m - 2n, m); }
+const ED_D = _mod(-121665n * _modInv(121666n));
+const ED_I = _modPow(2n, (ED_P - 1n) / 4n);
+function _edXRecover(y) {
+  const xx = _mod((y * y - 1n) * _modInv(_mod(ED_D * y * y + 1n)));
+  let x = _modPow(xx, (ED_P + 3n) / 8n);
+  if (_mod(x * x - xx) !== 0n) x = _mod(x * ED_I);
+  if (_mod(x * x - xx) !== 0n) throw new Error("Invalid Ed25519 point");
+  if ((x & 1n) !== 0n) x = ED_P - x;
+  return x;
+}
+const ED_BY = _mod(4n * _modInv(5n));
+const ED_BX = _edXRecover(ED_BY);
+const ED_B = [ED_BX, ED_BY, 1n, _mod(ED_BX * ED_BY)];
+const ED_ID = [0n, 1n, 1n, 0n];
+function _edAdd(P1, P2) {
+  const [X1, Y1, Z1, T1] = P1, [X2, Y2, Z2, T2] = P2;
+  const A = _mod((Y1 - X1) * (Y2 - X2)), B = _mod((Y1 + X1) * (Y2 + X2));
+  const C = _mod(2n * ED_D * T1 * T2), D = _mod(2n * Z1 * Z2);
+  const E = _mod(B - A), F = _mod(D - C), G = _mod(D + C), H = _mod(B + A);
+  return [_mod(E * F), _mod(G * H), _mod(F * G), _mod(E * H)];
+}
+function _edMul(P, e) {
+  let R = ED_ID, Q = P, k = e;
+  while (k > 0n) { if (k & 1n) R = _edAdd(R, Q); Q = _edAdd(Q, Q); k >>= 1n; }
+  return R;
+}
+function _leToBig(b) { let v = 0n; for (let i = b.length - 1; i >= 0; i--) v = (v << 8n) | BigInt(b[i]); return v; }
+function _bigToLe32(v) { const out = new Uint8Array(32); let x = v; for (let i = 0; i < 32; i++) { out[i] = Number(x & 0xffn); x >>= 8n; } return out; }
+function _edEncode(P) {
+  const [X, Y, Z] = P, zi = _modInv(Z), x = _mod(X * zi), y = _mod(Y * zi), b = _bigToLe32(y);
+  if ((x & 1n) !== 0n) b[31] |= 0x80;
+  return b;
+}
+function _edDecode(b) {
+  if (b.length !== 32) throw new Error("Bad Ed25519 point length");
+  const yi = _leToBig(b), sign = (yi >> 255n) & 1n, y = yi & ((1n << 255n) - 1n);
+  if (y >= ED_P) throw new Error("Ed25519 y >= p");
+  let x = _edXRecover(y);
+  if (x === 0n && sign === 1n) throw new Error("Invalid x=0 sign");
+  if ((x & 1n) !== sign) x = ED_P - x;
+  return [x, y, 1n, _mod(x * y)];
+}
+function _edIsSmallOrder(P) { const P8 = _edMul(P, 8n); return (_mod(P8[0]) === 0n) && (_mod(P8[1] - P8[2]) === 0n); }
+function ed25519Keygen(seedOpt) {
+  const seed = seedOpt || randomBytes(32), h = sha512(seed);
+  let a = _leToBig(h.subarray(0, 32)); a &= ((1n << 254n) - 8n); a |= (1n << 254n);
+  return { sk: seed, vk: _edEncode(_edMul(ED_B, a)) };
+}
+function ed25519Sign(seed, msg) {
+  const h = sha512(seed);
+  let a = _leToBig(h.subarray(0, 32)); a &= ((1n << 254n) - 8n); a |= (1n << 254n);
+  const prefix = h.subarray(32, 64), A = _edEncode(_edMul(ED_B, a));
+  const r = _mod(_leToBig(sha512(concatBytes(prefix, msg))), ED_L);
+  const R = _edEncode(_edMul(ED_B, r));
+  const k = _mod(_leToBig(sha512(concatBytes(R, A, msg))), ED_L);
+  const S = _mod(r + k * a, ED_L);
+  return concatBytes(R, _bigToLe32(S));
+}
+function ed25519Verify(pub, msg, sig) {
+  try {
+    if (pub.length !== 32 || sig.length !== 64) return false;
+    const A = _edDecode(pub); if (_edIsSmallOrder(A)) return false;
+    const R = _edDecode(sig.subarray(0, 32)), S = _leToBig(sig.subarray(32, 64));
+    if (S >= ED_L) return false;
+    const k = _mod(_leToBig(sha512(concatBytes(sig.subarray(0, 32), pub, msg))), ED_L);
+    return bytesEqual(_edEncode(_edMul(ED_B, S)), _edEncode(_edAdd(R, _edMul(A, k))));
+  } catch (_) { return false; }
+}
+function parseKey(s, prefix) {
+  if (typeof s !== "string") throw new Error("Key must be string");
+  const tag = `AEYES-${prefix}-`;
+  if (!s.startsWith(tag)) throw new Error(`Expected exact ${tag}...`);
+  return strictHexBytes(s.slice(tag.length), 32);
+}
+function fmtKey(prefix, raw) { return `AEYES-${prefix}-${bytesToHex(raw)}`; }
+
+// ============================================================================
+// 2. EXACT GF(256) SHAMIR (0x11B) & BOUNDED ZLIB
+// ============================================================================
+const GF_MUL = new Uint8Array(65536), GF_INV = new Uint8Array(256);
+(function initGF() {
+  for (let a = 0; a < 256; a++) for (let b = 0; b < 256; b++) {
+    let p = 0, aa = a, bb = b;
+    for (let i = 0; i < 8; i++) {
+      if (bb & 1) p ^= aa;
+      const hi = aa & 0x80; aa = (aa << 1) & 0xff; if (hi) aa ^= 0x1b; bb >>= 1;
+    }
+    GF_MUL[(a << 8) | b] = p;
+    if (p === 1) GF_INV[a] = b;
+  }
+})();
+function gfMul(a, b) { return GF_MUL[(a << 8) | b]; }
+function gfDiv(a, b) { if (b === 0) throw new Error("GF(256) div by 0"); return GF_MUL[(a << 8) | GF_INV[b]]; }
+function shamirSplit(secret, m, n) {
+  if (m < 2 || m > n || n > 255) throw new Error(`Invalid ${m}-of-${n}`);
+  const L = secret.length, coeffs = [secret];
+  for (let d = 1; d < m; d++) coeffs.push(randomBytes(L));
+  const shares = [];
+  for (let x = 1; x <= n; x++) {
+    const y = new Uint8Array(L), xOff = x << 8;
+    for (let deg = m - 1; deg >= 0; deg--) {
+      const c = coeffs[deg];
+      for (let i = 0; i < L; i++) y[i] = GF_MUL[xOff | y[i]] ^ c[i];
+    }
+    shares.push({ x, bytes: y });
+  }
+  return shares;
+}
+function shamirCombine(shares) {
+  if (shares.length < 2) throw new Error("Shamir requires >= 2 shares");
+  const xs = shares.map(s => s.x);
+  if (xs.some(x => x < 1 || x > 255) || new Set(xs).size !== xs.length) throw new Error("Illegal Shamir coordinates");
+  const L = shares[0].bytes.length;
+  const weights = xs.map((xi, i) => {
+    let num = 1, den = 1;
+    for (let j = 0; j < xs.length; j++) if (i !== j) { num = gfMul(num, xs[j]); den = gfMul(den, xi ^ xs[j]); }
+    return gfDiv(num, den);
+  });
+  const out = new Uint8Array(L);
+  for (let s = 0; s < shares.length; s++) {
+    const sb = shares[s].bytes, wOff = weights[s] << 8;
+    for (let i = 0; i < L; i++) out[i] ^= GF_MUL[wOff | sb[i]];
+  }
+  return out;
+}
+
+async function zlibCompress(data) {
+  if (typeof CompressionStream === "undefined") throw new Error("Browser lacks CompressionStream('deflate')");
+  const cs = new CompressionStream("deflate");
+  const writer = cs.writable.getWriter();
+  writer.write(data); writer.close();
+  const reader = cs.readable.getReader(), chunks = [];
+  while (true) { const { value, done } = await reader.read(); if (done) break; chunks.push(value); }
+  return concatBytes(...chunks);
+}
+async function zlibDecompressBounded(data, maxBytes = MAX_DECOMPRESSED_BYTES) {
+  if (typeof DecompressionStream === "undefined") throw new Error("Browser lacks DecompressionStream('deflate')");
+  const ds = new DecompressionStream("deflate");
+  const writer = ds.writable.getWriter();
+  const writeP = writer.write(data).then(() => writer.close()).catch(() => {});
+  const reader = ds.readable.getReader(), chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      total += value.length;
+      if (total > maxBytes) { try { await reader.cancel(); } catch (_) {} throw new Error("Decompression exceeded 32 MB safety limit"); }
+      chunks.push(value);
+    }
+  } finally { await writeP; }
+  return concatBytes(...chunks);
+}
+
+// ============================================================================
+// 3. PURE-JS RAW PNG DECODER (ZERO <CANVAS> COLOR-SPACE DRIFT ON MOBILE!)
+// ============================================================================
+const PNG_SIG = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
+
+async function decodePngRawRgb(bytes) {
+  if (bytes.length < 33 || !bytesEqual(bytes.subarray(0, 8), PNG_SIG)) {
+    throw new Error("Not a standard PNG file");
+  }
+  let off = 8, w = 0, h = 0, bitDepth = 0, colorType = -1, interlace = 0;
+  const idats = [];
+  while (off + 8 <= bytes.length) {
+    const len = readU32be(bytes, off);
+    const type = TD.decode(bytes.subarray(off + 4, off + 8));
+    if (off + 12 + len > bytes.length) throw new Error("Truncated PNG chunk");
+    const chunk = bytes.subarray(off + 8, off + 8 + len);
+    off += 12 + len;
+    if (type === "IHDR") {
+      w = readU32be(chunk, 0); h = readU32be(chunk, 4);
+      bitDepth = chunk[8]; colorType = chunk[9]; interlace = chunk[12];
+    } else if (type === "IDAT") {
+      idats.push(chunk);
+    } else if (type === "IEND") {
+      break;
+    }
+  }
+  if (w <= 0 || h <= 0 || w * h > 36000000) throw new Error("Invalid PNG dimensions");
+  if (bitDepth !== 8 || (colorType !== 2 && colorType !== 6) || interlace !== 0) {
+    throw new Error(`Unsupported raw PNG format (depth=${bitDepth}, color=${colorType}, interlace=${interlace})`);
+  }
+  const bpp = colorType === 2 ? 3 : 4;
+  const stride = w * bpp;
+  const raw = await zlibDecompressBounded(concatBytes(...idats), h * (stride + 1) + 64);
+  if (raw.length !== h * (stride + 1)) throw new Error("Decoded PNG scanline length mismatch");
+
+  const recon = new Uint8Array(h * stride);
+  for (let y = 0; y < h; y++) {
+    const ftype = raw[y * (stride + 1)];
+    const inOff = y * (stride + 1) + 1;
+    const rowOff = y * stride;
+    const prevOff = (y - 1) * stride;
+    for (let x = 0; x < stride; x++) {
+      const v = raw[inOff + x];
+      const a = x >= bpp ? recon[rowOff + x - bpp] : 0;
+      const b = y > 0 ? recon[prevOff + x] : 0;
+      const c = (x >= bpp && y > 0) ? recon[prevOff + x - bpp] : 0;
+      let val;
+      if (ftype === 0) val = v;
+      else if (ftype === 1) val = (v + a) & 0xff;
+      else if (ftype === 2) val = (v + b) & 0xff;
+      else if (ftype === 3) val = (v + ((a + b) >> 1)) & 0xff;
+      else if (ftype === 4) {
+        const p = a + b - c;
+        const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+        const pr = (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c);
+        val = (v + pr) & 0xff;
+      } else {
+        throw new Error("Illegal PNG filter type: " + ftype);
+      }
+      recon[rowOff + x] = val;
+    }
+  }
+  if (bpp === 3) return { w, h, rgb: recon, rawPng: true };
+  const rgb = new Uint8Array(w * h * 3);
+  for (let i = 0, j = 0; i < recon.length; i += 4, j += 3) {
+    rgb[j] = recon[i]; rgb[j + 1] = recon[i + 1]; rgb[j + 2] = recon[i + 2];
+  }
+  return { w, h, rgb, rawPng: true };
+}
+
+async function loadFileRgbBitExact(file) {
+  const buf = new Uint8Array(await file.arrayBuffer());
+  // 1. Prefer Pure-JS Raw PNG Decoder (immune to iOS Display-P3 & Android canvas color shifts!)
+  if (buf.length >= 33 && bytesEqual(buf.subarray(0, 8), PNG_SIG)) {
+    try { return await decodePngRawRgb(buf); } catch (_) {}
+  }
+  // 2. Canvas fallback for non-PNG / indexed / interlaced images
+  const bmp = await createImageBitmap(file);
+  const w = bmp.width, h = bmp.height;
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(bmp, 0, 0); bmp.close();
+  const rgba = ctx.getImageData(0, 0, w, h).data;
+  const rgb = new Uint8Array(w * h * 3);
+  for (let i = 0, j = 0; i < rgba.length; i += 4, j += 3) { rgb[j] = rgba[i]; rgb[j + 1] = rgba[i + 1]; rgb[j + 2] = rgba[i + 2]; }
+  return { w, h, rgb, rawPng: false };
+}
+
+async function makeCoverThumbDataUrl(file, maxSide = 320) {
+  try {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+    const w = Math.max(1, Math.round(bmp.width * scale));
+    const h = Math.max(1, Math.round(bmp.height * scale));
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    c.getContext("2d").drawImage(bmp, 0, 0, w, h); bmp.close();
+    return c.toDataURL("image/jpeg", 0.82);
+  } catch (_) { return ""; }
+}
+
+async function loadImageForForge(file, minCapBits = 0, autoUpscale = true) {
+  const bmp = await createImageBitmap(file);
+  let w = bmp.width, h = bmp.height;
+  if (minCapBits > 0 && w * h * 3 < minCapBits) {
+    if (!autoUpscale) { bmp.close(); throw new Error("Payload exceeds cover capacity; enable auto-upscale."); }
+    const needPx = Math.ceil((minCapBits / 0.75) / 3);
+    let side = Math.max(w, h);
+    while (side * side < needPx) side += 512;
+    w = side; h = side;
+  }
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(bmp, 0, 0, w, h); bmp.close();
+  const rgba = ctx.getImageData(0, 0, w, h).data;
+  const rgb = new Uint8Array(w * h * 3);
+  for (let i = 0, j = 0; i < rgba.length; i += 4, j += 3) { rgb[j] = rgba[i]; rgb[j + 1] = rgba[i + 1]; rgb[j + 2] = rgba[i + 2]; }
+  return { w, h, rgb };
+}
+function rgbToPngBlob(w, h, rgb) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const ctx = c.getContext("2d"), id = ctx.createImageData(w, h), d = id.data;
+  for (let i = 0, j = 0; j < rgb.length; i += 4, j += 3) { d[i] = rgb[j]; d[i + 1] = rgb[j + 1]; d[i + 2] = rgb[j + 2]; d[i + 3] = 255; }
+  ctx.putImageData(id, 0, 0);
+  return new Promise(res => c.toBlob(b => res(b), "image/png"));
+}
+function computePsnr(orig, mod) {
+  let sse = 0;
+  for (let i = 0; i < orig.length; i++) { const d = orig[i] - mod[i]; sse += d * d; }
+  return sse === 0 ? 99.0 : 10 * Math.log10((255 * 255) / (sse / orig.length));
+}
+
+// ============================================================================
+// 4. PIXEL VAULT ENGINES (LSB MATCHING +/-1, AE1!, AGV1, ALB2, ASH2, LP v4.4)
+// ============================================================================
+function permFromSeed(seed, nTotal, count) {
+  const seen = new Uint8Array(nTotal), chosen = new Int32Array(count);
+  const ctrBuf = new Uint8Array(4), dvCtr = new DataView(ctrBuf.buffer);
+  let pos = 0, ctr = 0;
+  while (pos < count) {
+    dvCtr.setUint32(0, ctr >>> 0, false); ctr++;
+    const blk = hmacSha256(seed, ctrBuf);
+    const dv = new DataView(blk.buffer, blk.byteOffset, 32);
+    for (let i = 0; i < 32; i += 4) {
+      const idx = dv.getUint32(i, false) % nTotal;
+      if (!seen[idx]) { seen[idx] = 1; chosen[pos++] = idx; if (pos === count) break; }
+    }
+  }
+  return chosen;
+}
+function bytesToBits(data) {
+  const bits = new Uint8Array(data.length * 8);
+  let p = 0;
+  for (let i = 0; i < data.length; i++) { const b = data[i]; for (let k = 7; k >= 0; k--) bits[p++] = (b >> k) & 1; }
+  return bits;
+}
+function bitsToBytes(bits) {
+  const out = new Uint8Array(bits.length >> 3);
+  for (let i = 0; i < out.length; i++) { let v = 0, base = i << 3; for (let k = 0; k < 8; k++) v = (v << 1) | (bits[base + k] & 1); out[i] = v; }
+  return out;
+}
+function lsbMatchEmbed(rgb, positions, bits) {
+  const n = bits.length; if (n === 0) return;
+  const rnd = randomBytes((n + 7) >> 3);
+  for (let i = 0; i < n; i++) {
+    const idx = positions[i], v = rgb[idx], b = bits[i] & 1;
+    if ((v & 1) !== b) {
+      if (v === 0) rgb[idx] = 1;
+      else if (v === 255) rgb[idx] = 254;
+      else rgb[idx] = ((rnd[i >> 3] >> (i & 7)) & 1) ? (v + 1) : (v - 1);
+    }
+  }
+}
+
+async function ae1Keys(pass) {
+  const mk = await pbkdf2Sha256(pass, "aeyes-ae1-v41-salt");
+  return {
+    posKey: hkdfSha256(mk, utf8("aeyes-v41"), utf8("ae1-pos"), 32),
+    encKey: hkdfSha256(mk, utf8("aeyes-v41"), utf8("ae1-enc"), 32),
+    macKey: hkdfSha256(mk, utf8("aeyes-v41"), utf8("ae1-mac"), 32),
+  };
+}
+async function ae1Pack(payload, pass = "", compress = true) {
+  const { encKey, macKey } = await ae1Keys(pass), nonce = randomBytes(16);
+  let body = payload, flags = 0;
+  if (compress) { const c = await zlibCompress(payload); if (c.length < payload.length) { body = c; flags |= 1; } }
+  const ct = xorBytes(body, keystream(encKey, nonce, body.length));
+  const hdr = concatBytes(utf8("AE1!"), new Uint8Array([flags]), nonce, u32be(ct.length));
+  const mac = hmacSha256(macKey, concatBytes(utf8("AE1-MAC|"), hdr, ct));
+  return concatBytes(hdr, ct, mac);
+}
+async function ae1EmbedPng(coverFile, payload, pass = "", compress = true, autoUpscale = true) {
+  const env = await ae1Pack(payload, pass, compress), bits = bytesToBits(env);
+  const { w, h, rgb } = await loadImageForForge(coverFile, bits.length, autoUpscale);
+  const orig = new Uint8Array(rgb), { posKey } = await ae1Keys(pass);
+  lsbMatchEmbed(rgb, permFromSeed(posKey, rgb.length, bits.length), bits);
+  const psnr = computePsnr(orig, rgb), blob = await rgbToPngBlob(w, h, rgb);
+  const ab = new Uint8Array(await blob.arrayBuffer());
+  return { blob, w, h, envBytes: env.length, fillPct: (100 * bits.length / rgb.length).toFixed(2), psnrDb: psnr.toFixed(2), pngSha256: bytesToHex(sha256(ab)) };
+}
+async function ae1ExtractRgb(rgb, pass = "") {
+  const { posKey, encKey, macKey } = await ae1Keys(pass);
+  const hp = permFromSeed(posKey, rgb.length, 25 * 8), hb = new Uint8Array(25 * 8);
+  for (let i = 0; i < hb.length; i++) hb[i] = rgb[hp[i]] & 1;
+  const hdr = bitsToBytes(hb);
+  if (TD.decode(hdr.subarray(0, 4)) !== "AE1!") throw new Error("No AE1! header");
+  const flags = hdr[4], nonce = hdr.subarray(5, 21), ctLen = readU32be(hdr, 21), totalBytes = 57 + ctLen;
+  if (totalBytes * 8 > rgb.length || ctLen > MAX_DECOMPRESSED_BYTES) throw new Error("Invalid AE1! length");
+  const ap = permFromSeed(posKey, rgb.length, totalBytes * 8), ab = new Uint8Array(totalBytes * 8);
+  for (let i = 0; i < ab.length; i++) ab[i] = rgb[ap[i]] & 1;
+  const env = bitsToBytes(ab), ct = env.subarray(25, 25 + ctLen), mac = env.subarray(25 + ctLen, 57 + ctLen);
+  if (!bytesEqual(mac, hmacSha256(macKey, concatBytes(utf8("AE1-MAC|"), env.subarray(0, 25), ct)))) throw new Error("AE1! MAC failed");
+  const body = xorBytes(ct, keystream(encKey, nonce, ct.length));
+  return (flags & 1) ? await zlibDecompressBounded(body) : body;
+}
+
+async function agv1Keys(pass) {
+  const mk = await pbkdf2Sha256(pass, "aeyes-agv1-v41-salt");
+  return {
+    posKey: hkdfSha256(mk, utf8("aeyes-v41"), utf8("agv1-pos"), 32),
+    encKey: hkdfSha256(mk, utf8("aeyes-v41"), utf8("agv1-enc"), 32),
+    macKey: hkdfSha256(mk, utf8("aeyes-v41"), utf8("agv1-mac"), 32),
+  };
+}
+async function agv1Pack(payload, pass) {
+  const { encKey, macKey } = await agv1Keys(pass), nonce = randomBytes(16);
+  let body = payload, flags = 0;
+  const c = await zlibCompress(payload); if (c.length < payload.length) { body = c; flags |= 1; }
+  const ct = xorBytes(body, keystream(encKey, nonce, body.length));
+  const hdr = concatBytes(utf8("AGV1"), new Uint8Array([flags]), nonce, u32be(ct.length));
+  const mac = hmacSha256(macKey, concatBytes(utf8("AGV1-MAC|"), hdr, ct));
+  return concatBytes(hdr, ct, mac);
+}
+async function agv1ExtractRgb(rgb, pass) {
+  const { posKey, encKey, macKey } = await agv1Keys(pass);
+  const hp = permFromSeed(posKey, rgb.length, 25 * 16), hb = new Uint8Array(25 * 8);
+  for (let i = 0; i < hb.length; i++) hb[i] = (rgb[hp[2 * i]] & 1) ^ (rgb[hp[2 * i + 1]] & 1);
+  const hdr = bitsToBytes(hb);
+  if (TD.decode(hdr.subarray(0, 4)) !== "AGV1") throw new Error("No AGV1 magic");
+  const flags = hdr[4], nonce = hdr.subarray(5, 21), ctLen = readU32be(hdr, 21), totalBytes = 57 + ctLen;
+  if (totalBytes * 16 > rgb.length || ctLen > MAX_DECOMPRESSED_BYTES) throw new Error("Invalid AGV1 length");
+  const ap = permFromSeed(posKey, rgb.length, totalBytes * 16), ab = new Uint8Array(totalBytes * 8);
+  for (let i = 0; i < ab.length; i++) ab[i] = (rgb[ap[2 * i]] & 1) ^ (rgb[ap[2 * i + 1]] & 1);
+  const env = bitsToBytes(ab), ct = env.subarray(25, 25 + ctLen), mac = env.subarray(25 + ctLen, 57 + ctLen);
+  if (!bytesEqual(mac, hmacSha256(macKey, concatBytes(utf8("AGV1-MAC|"), env.subarray(0, 25), ct)))) throw new Error("AGV1 MAC failed");
+  const body = xorBytes(ct, keystream(encKey, nonce, ct.length));
+  return (flags & 1) ? await zlibDecompressBounded(body) : body;
+}
+function solveXorGraph(edges, rgb) {
+  const adj = new Map();
+  for (let i = 0; i < edges.length; i++) {
+    const [u, v, t] = edges[i]; if (u === v) return null;
+    if (!adj.has(u)) adj.set(u, []); if (!adj.has(v)) adj.set(v, []);
+    adj.get(u).push([v, t]); adj.get(v).push([u, t]);
+  }
+  const assigned = new Map();
+  for (const start of adj.keys()) {
+    if (assigned.has(start)) continue;
+    assigned.set(start, rgb[start] & 1);
+    const q = [start];
+    for (let qi = 0; qi < q.length; qi++) {
+      const cur = q[qi], cval = assigned.get(cur), nbs = adj.get(cur);
+      for (let k = 0; k < nbs.length; k++) {
+        const [nxt, t] = nbs[k], want = cval ^ t;
+        if (assigned.has(nxt)) { if (assigned.get(nxt) !== want) return null; }
+        else { assigned.set(nxt, want); q.push(nxt); }
+      }
+    }
+  }
+  return assigned;
+}
+
+function stripGutenberg(txt) {
+  let s = txt;
+  const sm = s.match(/\*\*\*\s*START OF TH[EI]S? PROJECT GUTENBERG EBOOK[\s\S]*?\*\*\*/i);
+  if (sm) s = s.slice(sm.index + sm[0].length);
+  const em = s.match(/\*\*\*\s*END OF TH[EI]S? PROJECT GUTENBERG EBOOK[\s\S]*?\*\*\*/i);
+  if (em) s = s.slice(0, em.index);
+  return s.trim() + "\n";
+}
+function alb2ManifestBytes(meta) {
+  return concatBytes(utf8("ALB2-MANIFEST-V1|"), canonicalJson({
+    title: meta.title, author: meta.author, year: meta.year,
+    filename: meta.filename, mime: meta.mime, size: meta.size,
+    sha256: meta.sha256, mode: meta.mode, drop_id: meta.drop_id, m: meta.m, n: meta.n,
+  }));
+}
+function ash2ShareSigMsg(dropId, m, n, x, shareBytes) {
+  return concatBytes(utf8("ASH2-SHARE-V1|"), dropId, new Uint8Array([m, n, x]), u32be(shareBytes.length), sha256(shareBytes));
+}
+function packAlb2(bookBytes, title, author, year, filename, mode, dropIdHex, m, n, pubSkStr = "") {
+  const meta = {
+    schema: "ALB2", title, author, year: parseInt(year, 10) || 0,
+    filename, mime: "text/plain; charset=utf-8", size: bookBytes.length,
+    sha256: bytesToHex(sha256(bookBytes)), mode, drop_id: dropIdHex, m, n,
+  };
+  if (pubSkStr && pubSkStr.trim()) {
+    const sk = parseKey(pubSkStr.trim(), "SK"), { vk } = ed25519Keygen(sk);
+    meta.publisher_vkey = fmtKey("VK", vk);
+    meta.publisher_sig = bytesToHex(ed25519Sign(sk, alb2ManifestBytes(meta)));
+  }
+  const mb = canonicalJson(meta);
+  return concatBytes(utf8("ALB2"), u32be(mb.length), mb, bookBytes);
+}
+function unpackAlb2(raw, trustedVk = null, expectedManifest = null, expDrop = null, expM = null, expN = null) {
+  if (raw.length < 8 || TD.decode(raw.subarray(0, 4)) !== "ALB2") throw new Error("Not ALB2");
+  const ml = readU32be(raw, 4);
+  if (ml > 262144 || 8 + ml > raw.length) throw new Error("Malformed ALB2 meta");
+  const meta = parseJsonStrict(TD.decode(raw.subarray(8, 8 + ml)));
+  if (!meta || typeof meta !== "object" || Array.isArray(meta)) throw new Error("ALB2 meta must be object");
+  const book = raw.subarray(8 + ml);
+  if (book.length !== meta.size || bytesToHex(sha256(book)) !== meta.sha256) throw new Error("ALB2 SHA-256 mismatch");
+  if (expDrop !== null && meta.drop_id !== expDrop) throw new Error("ALB2 drop_id mismatch");
+  if (expM !== null && meta.m !== expM) throw new Error("ALB2 threshold m mismatch");
+  if (expN !== null && meta.n !== expN) throw new Error("ALB2 threshold n mismatch");
+  const mbytes = alb2ManifestBytes(meta);
+  const msha = bytesToHex(sha256(mbytes));
+  const pinActive = (trustedVk !== null) || (expectedManifest !== null);
+  let pubOk = false;
+  if (meta.publisher_vkey && meta.publisher_sig) {
+    const vk = parseKey(meta.publisher_vkey, "VK");
+    const sig = strictHexBytes(meta.publisher_sig, 64);
+    if (!ed25519Verify(vk, mbytes, sig)) throw new Error("ALB2 publisher Ed25519 signature INVALID");
+    if (trustedVk !== null && meta.publisher_vkey !== trustedVk) throw new Error("ALB2 publisher key mismatch");
+    pubOk = true;
+  } else if (pinActive) {
+    throw new Error("Rejected UNSIGNED ALB2 book under active pin");
+  }
+  if (expectedManifest !== null && msha !== expectedManifest) throw new Error("ALB2 manifest replay pin mismatch");
+  return { meta, bookBytes: book, publisherOk: pubOk, manifestSha: msha };
+}
+
+function lpManifestBytes(lp) {
+  if (lp.schema === "AEYES_LP_V4.3") {
+    const clone = JSON.parse(canonicalJsonStr(lp));
+    if (clone.provenance && typeof clone.provenance === "object") delete clone.provenance.manifest_sig;
+    return concatBytes(utf8("AEYES-LP-MANIFEST-V4.3|"), canonicalJson(clone));
+  }
+  const prov = lp.provenance || {};
+  return concatBytes(utf8("AEYES-LP-MANIFEST-V4.1|"), canonicalJson({
+    schema: lp.schema, tier: lp.tier, core_sha256: lp.core_sha256, core: lp.core,
+    memory: lp.memory, wake: lp.wake, commands: lp.commands,
+    provenance_tip_hash: prov.tip_hash, provenance_vkey: prov.vkey,
+    provenance_genesis_vkey: prov.genesis_vkey || prov.vkey,
+    provenance_key_rotation: prov.key_rotation,
+  }));
+}
+
+function verifyLivingPortraitV44(lp, trustedVk = null, expectedManifest = null) {
+  const errs = [];
+  if (!lp || typeof lp !== "object" || Array.isArray(lp)) {
+    return { ok: false, manifestOk: false, pinnedMatch: false, manifestPinMatch: false, errors: ["Not JSON object"] };
+  }
+  try { canonicalJsonStr(lp); } catch (e) {
+    return { ok: false, manifestOk: false, pinnedMatch: false, manifestPinMatch: false, errors: [e.message] };
+  }
+  const pinActive = (trustedVk !== null) || (expectedManifest !== null);
+  for (const k of Object.keys(lp)) if (!LP_ALLOWED_TOP_KEYS.has(k)) errs.push("Unknown top-level key: " + k);
+  const schema = lp.schema;
+  if (!LP_ALLOWED_SCHEMAS.has(schema)) errs.push("Unsupported schema: " + schema);
+  else if (pinActive && schema !== "AEYES_LP_V4.3") errs.push("Rejected legacy " + schema + " under active pin (require AEYES_LP_V4.3)");
+
+  if (!lp.core || !lp.provenance || typeof lp.provenance !== "object") {
+    return { ok: false, manifestOk: false, pinnedMatch: false, manifestPinMatch: false, errors: errs.concat(["Missing core/provenance"]) };
+  }
+  const prov = lp.provenance;
+  for (const k of Object.keys(prov)) if (!LP_ALLOWED_PROV_KEYS.has(k)) errs.push("Unknown provenance key: " + k);
+  const mem = lp.memory;
+  let jumps = [];
+  if (!mem || typeof mem !== "object" || Array.isArray(mem)) errs.push("Missing memory block");
+  else {
+    for (const k of Object.keys(mem)) if (!LP_ALLOWED_MEM_KEYS.has(k)) errs.push("Unknown memory key: " + k);
+    jumps = Array.isArray(mem.jumps) ? mem.jumps : [];
+  }
+
+  const coreFull = bytesToHex(sha256(canonicalJson(lp.core))), coreShort = coreFull.slice(0, 12);
+  let coreOk = false, coreCalc = coreFull;
+  if (schema === "AEYES_LP_V4.2" || schema === "AEYES_LP_V4.3") {
+    coreOk = (typeof lp.core_sha256 === "string" && lp.core_sha256.length === 64 && lp.core_sha256 === coreFull);
+    if (!coreOk) errs.push(schema + " requires exact 64-hex core_sha256");
+  } else {
+    coreOk = (typeof lp.core_sha256 === "string" && (lp.core_sha256 === coreFull || lp.core_sha256 === coreShort));
+    if (!coreOk) errs.push("CORE_SHA256 mismatch");
+    coreCalc = coreOk ? lp.core_sha256 : coreShort;
+  }
+
+  const vkeyStr = prov.vkey || "", genStr = prov.genesis_vkey || vkeyStr;
+  if (trustedVk !== null && vkeyStr !== trustedVk) errs.push("PINNED VKEY MISMATCH");
+  let curVk, genVk;
+  try { curVk = parseKey(vkeyStr, "VK"); genVk = parseKey(genStr, "VK"); }
+  catch (e) { return { ok: false, manifestOk: false, pinnedMatch: false, manifestPinMatch: false, errors: errs.concat([e.message]) }; }
+
+  const chain = Array.isArray(prov.chain) ? prov.chain : [];
+  const nJumps = jumps.length;
+  if (nJumps === 0 || nJumps !== chain.length) errs.push("Empty or mismatched jumps/chain");
+  if (mem && mem.jump_count !== nJumps) errs.push("memory.jump_count mismatch");
+
+  const rot = prov.key_rotation;
+  let rotAt = null, rotOk = false;
+  if (rot !== null && rot !== undefined) {
+    if (typeof rot !== "object" || Array.isArray(rot)) errs.push("Malformed key_rotation");
+    else {
+      for (const k of Object.keys(rot)) if (!LP_ALLOWED_ROT_KEYS.has(k)) errs.push("Unknown key_rotation key: " + k);
+      const atJ = rot.at_jump;
+      if (!Number.isInteger(atJ) || atJ < 2 || atJ > nJumps) errs.push("Invalid key_rotation.at_jump");
+      try {
+        const rotSig = strictHexBytes(rot.sig_by_old_key || "", 64);
+        const rotOldVk = parseKey(rot.old_vkey, "VK"); parseKey(rot.new_vkey, "VK");
+        const rmsg = concatBytes(utf8("AEYES-KEY-ROTATE-V1|"), canonicalJson({
+          old_vkey: rot.old_vkey, new_vkey: rot.new_vkey, at_jump: rot.at_jump, prev_tip_full: rot.prev_tip_full, reason: rot.reason,
+        }));
+        if (rot.old_vkey !== genStr || rot.new_vkey !== vkeyStr) errs.push("Key rotation vkey mismatch");
+        else if (!ed25519Verify(rotOldVk, rmsg, rotSig)) errs.push("Key rotation sig INVALID");
+        else if (Number.isInteger(atJ) && atJ >= 2 && atJ <= nJumps) { rotOk = true; rotAt = atJ; }
+      } catch (e) { errs.push("Key rotation error: " + e.message); }
+    }
+  }
+  if (genStr !== vkeyStr && !rotOk) errs.push("Rejected genesis_vkey != vkey without valid rotation");
+
+  let prevH = "0".repeat(64), okLinks = 0, rotChecked = false;
+  for (let i = 0; i < Math.min(jumps.length, chain.length); i++) {
+    const idx = i + 1, j = jumps[i], c = chain[i];
+    if (!j || typeof j !== "object" || !c || typeof c !== "object") { errs.push("Bad jump entry"); continue; }
+    for (const k of Object.keys(c)) if (!LP_ALLOWED_CHAIN_KEYS.has(k)) errs.push("Unknown chain key: " + k);
+    if (j.n !== idx || c.n !== idx) errs.push("Non-sequential jump numbering at #" + idx);
+    const ch = bytesToHex(sha256(canonicalJson({ core_sha256: coreCalc, prev: prevH, jump: j })));
+    if (c.prev !== prevH.slice(0, 16) || c.full_hash !== ch || c.hash !== ch.slice(0, 16)) errs.push("Jump #" + idx + " hash broken");
+    if (rot && rotAt !== null && idx === rotAt) { rotChecked = true; if (prevH !== rot.prev_tip_full) errs.push("Key rotation prev_tip_full mismatch"); }
+    const lvk = (rotOk && rotAt !== null && idx >= rotAt) ? curVk : genVk;
+    const expS = (rotOk && rotAt !== null && idx >= rotAt) ? vkeyStr : genStr;
+    if ("signer_vkey" in c && c.signer_vkey !== expS) errs.push("Jump #" + idx + " signer_vkey mismatch");
+    let sigOk = false;
+    try { sigOk = ed25519Verify(lvk, strictHexBytes(ch, 32), strictHexBytes(c.sig || "", 64)); } catch (_) {}
+    if (!sigOk) errs.push("Jump #" + idx + " sig INVALID"); else okLinks++;
+    prevH = ch;
+  }
+  if (rotOk && !rotChecked) errs.push("Key rotation at_jump never matched chain");
+  if (chain.length > 0) {
+    if (prov.tip_hash !== prevH.slice(0, 16)) errs.push("Tip hash mismatch");
+    if ("tip_full_hash" in prov && prov.tip_full_hash !== prevH) errs.push("tip_full_hash mismatch");
+  }
+  let manifestOk = false;
+  const mbytes = lpManifestBytes(lp), msha = bytesToHex(sha256(mbytes));
+  try {
+    const msig = strictHexBytes(prov.manifest_sig || "", 64);
+    if (ed25519Verify(curVk, mbytes, msig)) manifestOk = true;
+    else errs.push("Full-manifest signature INVALID");
+  } catch (_) { errs.push("Missing or malformed strict-hex manifest_sig"); }
+  if (expectedManifest !== null && msha !== expectedManifest) errs.push("REPLAY / MANIFEST PIN MISMATCH");
+
+  const ok = (errs.length === 0) && manifestOk && coreOk;
+  return {
+    ok, schema, core: coreCalc, links: `${okLinks}/${nJumps}`, tipHash: prevH.slice(0, 16), manifestSha: msha,
+    rotOk, manifestOk, vkey: vkeyStr,
+    pinnedMatch: Boolean(trustedVk !== null && vkeyStr === trustedVk && ok),
+    manifestPinMatch: Boolean(expectedManifest !== null && msha === expectedManifest && ok),
+    errors: errs,
+  };
+}
+
+function hasLpMarkersIter(root) {
+  const stack = [root]; let steps = 0;
+  while (stack.length) {
+    if (++steps > 80000) throw new Error("JSON node cap exceeded");
+    const cur = stack.pop();
+    if (cur && typeof cur === "object") {
+      if (Array.isArray(cur)) { for (let i = 0; i < cur.length; i++) stack.push(cur[i]); }
+      else {
+        if ("provenance" in cur || "core" in cur || "wake" in cur || "schema" in cur) return true;
+        for (const v of Object.values(cur)) stack.push(v);
+      }
+    }
+  }
+  return false;
+}
+
+function auditGhostPayloadV44(text, trustedVk = null, expectedManifest = null) {
+  const pinActive = (trustedVk !== null) || (expectedManifest !== null);
+  const clean = text.replace(/^\uFEFF/, ""), stripped = clean.trimStart();
+  let parsed = null, jsonErr = null;
+  if (stripped.startsWith("{") || stripped.startsWith("[")) {
+    try { parsed = parseJsonStrict(stripped); } catch (e) { jsonErr = e.message; }
+  }
+  let looksLikeLp = false;
+  try { if (parsed !== null) looksLikeLp = hasLpMarkersIter(parsed); }
+  catch (e) { return { ok: false, trust: "FAILED", summary: "Nested JSON rejected: " + e.message, text: "", cid: "" }; }
+  if (jsonErr && (jsonErr.includes("Duplicate") || jsonErr.includes("nesting") || clean.includes('"provenance"') || clean.includes('"wake"'))) {
+    looksLikeLp = true;
+  }
+  if (!pinActive && !looksLikeLp) {
+    return { ok: true, trust: "UNVERIFIED", summary: "Unpinned non-portrait payload (UNVERIFIED).", text, cid: "ghost_raw:" + bytesToHex(sha256(utf8(text))) };
+  }
+  if (jsonErr) return { ok: false, trust: "FAILED", summary: "Strict JSON rejected: " + jsonErr, text: "", cid: "" };
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return { ok: false, trust: "FAILED", summary: "Living Portrait must be a top-level JSON object.", text: "", cid: "" };
+  }
+  const v = verifyLivingPortraitV44(parsed, trustedVk, expectedManifest);
+  const pinnedVerified = v.ok && v.manifestOk && pinActive && (trustedVk === null || v.pinnedMatch) && (expectedManifest === null || v.manifestPinMatch);
+  const trust = pinnedVerified ? "PINNED_VERIFIED" : (v.ok ? "SELF_SIGNED" : "FAILED");
+  if (!v.ok || !v.manifestOk || (trustedVk !== null && !v.pinnedMatch) || (expectedManifest !== null && !v.manifestPinMatch)) {
+    return { ok: false, trust: "FAILED", summary: v.errors.join("; "), audit: v, text: "", cid: "" };
+  }
+  return { ok: true, trust, audit: v, summary: `Living Portrait ${v.schema} · ${v.links} links`, text: JSON.stringify(parsed, null, 2), cid: "ghost_lp:" + v.manifestSha };
+}
+
+function* combinations(arr, k, start = 0, cur = []) {
+  if (cur.length === k) { yield cur.slice(); return; }
+  for (let i = start; i <= arr.length - (k - cur.length); i++) { cur.push(arr[i]); yield* combinations(arr, k, i + 1, cur); cur.pop(); }
+}
+
+// ============================================================================
+// 5. INDEXEDDB ON-DEVICE POCKET BOOKSHELF (100% OFFLINE PERSISTENCE)
+// ============================================================================
+const DB_NAME = "unburnable_pocket_shelf_db";
+const DB_STORE = "books";
+let dbPromise = null;
+
+function openShelfDb() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(DB_STORE)) {
+        db.createObjectStore(DB_STORE, { keyPath: "id" });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  return dbPromise;
+}
+async function dbPutBook(rec) {
+  const db = await openShelfDb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    tx.objectStore(DB_STORE).put(rec);
+    tx.oncomplete = () => res();
+    tx.onerror = () => rej(tx.error);
+  });
+}
+async function dbGetAllBooks() {
+  const db = await openShelfDb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(DB_STORE, "readonly");
+    const req = tx.objectStore(DB_STORE).getAll();
+    req.onsuccess = () => res(req.result || []);
+    req.onerror = () => rej(req.error);
+  });
+}
+async function dbGetBook(id) {
+  const db = await openShelfDb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(DB_STORE, "readonly");
+    const req = tx.objectStore(DB_STORE).get(id);
+    req.onsuccess = () => res(req.result || null);
+    req.onerror = () => rej(req.error);
+  });
+}
+async function dbDeleteBook(id) {
+  const db = await openShelfDb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    tx.objectStore(DB_STORE).delete(id);
+    tx.oncomplete = () => res();
+    tx.onerror = () => rej(tx.error);
+  });
+}
+
+// ============================================================================
+// 6. UI WIRING — NAVIGATION, POCKET SHELF, READER, UNLOCK, FORGE, SELF-TEST
+// ============================================================================
+const $ = id => document.getElementById(id);
+function setStatus(id, cls, msg) {
+  const el = $(id); el.className = "status show " + cls; el.textContent = msg;
+  if (id === "unlock-status" && cls !== "info") {
+    requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+  }
+}
+function clearStatus(id) { const el = $(id); el.className = "status"; el.textContent = ""; }
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function wireDropzone(dzId, inputId, onFiles) {
+  const dz = $(dzId), inp = $(inputId);
+  dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("drag"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
+  dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("drag"); if (e.dataTransfer.files.length) onFiles(Array.from(e.dataTransfer.files)); });
+  inp.addEventListener("change", () => { if (inp.files.length) onFiles(Array.from(inp.files)); inp.value = ""; });
+}
+
+// Bottom Navigation
+function switchView(name) {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+  if (name === "shelf") renderPocketShelf();
+}
+document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+$("btn-go-unlock").onclick = () => switchView("unlock");
+$("btn-empty-add").onclick = () => switchView("unlock");
+
+// PWA Service Worker + Install Prompt
+let deferredInstallPrompt = null;
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  navigator.serviceWorker.register("./sw.js").then(() => {
+    $("offline-pill").textContent = "Offline Cached";
+  }).catch(() => {});
+}
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  $("btn-install-pwa").style.display = "inline-block";
+});
+$("btn-install-pwa").onclick = async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  $("btn-install-pwa").style.display = "none";
+};
+
+// --- POCKET SHELF RENDERING ---
+let cachedShelfBooks = [];
+async function renderPocketShelf() {
+  try {
+    cachedShelfBooks = await dbGetAllBooks();
+    cachedShelfBooks.sort((a, b) => (b.lastReadAt || b.addedAt || 0) - (a.lastReadAt || a.addedAt || 0));
+  } catch (_) { cachedShelfBooks = []; }
+  const q = ($("shelf-search").value || "").trim().toLowerCase();
+  const filtered = q ? cachedShelfBooks.filter(b => (b.title + " " + b.author).toLowerCase().includes(q)) : cachedShelfBooks;
+  const grid = $("shelf-grid"), empty = $("shelf-empty");
+  grid.innerHTML = "";
+  if (!cachedShelfBooks.length) {
+    empty.style.display = "block";
+    return;
+  }
+  empty.style.display = "none";
+  for (const b of filtered) {
+    const card = document.createElement("div"); card.className = "book-card";
+    const tCls = b.trust === "PINNED_VERIFIED" ? "pinned" : (b.trust === "SELF_SIGNED" || b.trust === "MANIFEST_ONLY_PINNED" ? "self" : "unver");
+    const tLbl = b.trust === "PINNED_VERIFIED" ? "PINNED" : (b.trust === "MANIFEST_ONLY_PINNED" ? "MANIFEST PIN" : (b.trust === "SELF_SIGNED" ? "SELF-SIGNED" : "UNVERIFIED"));
+    const pct = Math.max(0, Math.min(100, Math.round(b.scrollPct || 0)));
+    const imgHtml = b.coverThumb ? `<img src="${b.coverThumb}" alt="${escapeHtml(b.title)}" />` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:2rem;">📖</div>`;
+    card.innerHTML = `
+      <div class="book-cover-wrap">
+        ${imgHtml}
+        <span class="trust-tag ${tCls}">${tLbl}</span>
+        <button class="book-del" title="Remove from Pocket Shelf">&times;</button>
+      </div>
+      <div class="book-info">
+        <div class="book-title">${escapeHtml(b.title)}</div>
+        <div class="book-author">${escapeHtml(b.author)}${b.year ? " (" + b.year + ")" : ""}</div>
+        <div class="prog-track">
+          <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:${pct}%"></div></div>
+          <div class="prog-lbl"><span>${pct}% read</span><span>${(b.wordCount || 0).toLocaleString()} w</span></div>
+        </div>
+      </div>`;
+    card.querySelector(".book-del").onclick = async ev => {
+      ev.stopPropagation();
+      if (confirm(`Remove "${b.title}" from your Pocket Shelf?`)) {
+        await dbDeleteBook(b.id);
+        renderPocketShelf();
+      }
+    };
+    card.onclick = () => openMobileReader(b);
+    grid.appendChild(card);
+  }
+}
+$("shelf-search").addEventListener("input", renderPocketShelf);
+
+// --- FULL-SCREEN MOBILE E-READER ---
+let activeReaderBook = null;
+let readerFontPx = parseInt(localStorage.getItem("ups_font_px") || "18", 10);
+let readerTheme = localStorage.getItem("ups_theme") || "theme-night";
+let scrollSaveTimer = null;
+
+function applyReaderPrefs() {
+  $("r-content").style.fontSize = readerFontPx + "px";
+  $("lbl-font-px").textContent = String(readerFontPx);
+  $("reader-overlay").className = "reader-overlay open " + readerTheme;
+  document.querySelectorAll("#theme-grid .theme-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.theme === readerTheme);
+  });
+}
+
+function openMobileReader(bookRec) {
+  activeReaderBook = bookRec;
+  $("r-title").textContent = bookRec.title;
+  $("r-sub").textContent = `${bookRec.author}${bookRec.year ? " · " + bookRec.year : ""}`;
+  const blocks = bookRec.text.replace(/\r\n/g, "\n").split(/\n{2,}/);
+  const parts = [], chList = $("chapter-list");
+  chList.innerHTML = "";
+  let chCount = 0;
+
+  const topBtn = document.createElement("button"); topBtn.className = "chapter-item"; topBtn.textContent = "Beginning of Book";
+  topBtn.onclick = () => { $("r-scroll").scrollTop = 0; $("sheet-chapters").classList.remove("open"); };
+  chList.appendChild(topBtn);
+
+  const CH_NAMED_RE = /^(?:CHAPTER|RECORD|ENTRY|SECTION|BOOK|PART|LETTER|ACT|SCENE|STAVE|CANTO|DAY|TALE|STORY|VOLUME|NOTE|ESSAY)\s+(?:[IVXLCDM]+|[0-9]+|ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN|ELEVEN|TWELVE|THIRTEEN|FOURTEEN|FIFTEEN|SIXTEEN|SEVENTEEN|EIGHTEEN|NINETEEN|TWENTY|THIRTY|FORTY|FIFTY|THE\s+FIRST|THE\s+SECOND|THE\s+THIRD)\b|^(?:PROLOGUE|EPILOGUE|FOREWORD|PREFACE|INTRODUCTION|AFTERWORD|APPENDIX)\b/i;
+  const CH_ROMAN_ONLY_RE = /^[IVXLCDM]{1,6}\.?$/;
+  const CH_ROMAN_TITLE_RE = /^[IVXLCDM]{1,6}\.\s+[A-Z][^\n]{0,56}$/;
+  for (let i = 0; i < blocks.length; i++) {
+    const blk = blocks[i].trim();
+    if (!blk) continue;
+    const lines = blk.split("\n");
+    const first = lines[0].trim();
+    const isNamed = CH_NAMED_RE.test(first) && lines.length <= 3 && blk.length <= 160;
+    const isRoman = (CH_ROMAN_ONLY_RE.test(first) && lines.length <= 2 && blk.length <= 80)
+      || (CH_ROMAN_TITLE_RE.test(first) && lines.length <= 2 && blk.length <= 100);
+    const isCh = isNamed || isRoman || (blk.length < 90 && /^={4,}$/.test((lines[1] || "").trim()));
+    if (isCh) {
+      chCount++;
+      const cid = "rch-" + chCount;
+      parts.push(`<h3 class="chapter-head" id="${cid}">${formatBookHtml(blk, false)}</h3>`);
+      const cb = document.createElement("button"); cb.className = "chapter-item";
+      const labelTxt = lines.length > 1 && lines[1].trim() && !/^={4,}$/.test(lines[1].trim())
+        ? `${first} — ${lines[1].trim()}` : first;
+      cb.textContent = labelTxt.replace(/_/g, "").slice(0, 68);
+      cb.onclick = () => {
+        const el = $(cid);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        $("sheet-chapters").classList.remove("open");
+      };
+      chList.appendChild(cb);
+    } else {
+      parts.push(`<p>${formatBookHtml(blk, true)}</p>`);
+    }
+  }
+  $("r-content").innerHTML = parts.join("\n");
+  applyReaderPrefs();
+  $("reader-overlay").setAttribute("aria-hidden", "false");
+
+  // Restore saved reading position!
+  requestAnimationFrame(() => {
+    const sc = $("r-scroll");
+    const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
+    const pct = bookRec.scrollPct || 0;
+    sc.scrollTop = Math.round(maxS * (pct / 100));
+    $("r-prog-fill").style.width = pct.toFixed(1) + "%";
+  });
+}
+
+$("r-scroll").addEventListener("scroll", () => {
+  if (!activeReaderBook) return;
+  const sc = $("r-scroll");
+  const maxS = Math.max(1, sc.scrollHeight - sc.clientHeight);
+  const pct = Math.max(0, Math.min(100, (sc.scrollTop / maxS) * 100));
+  $("r-prog-fill").style.width = pct.toFixed(1) + "%";
+  clearTimeout(scrollSaveTimer);
+  scrollSaveTimer = setTimeout(async () => {
+    if (!activeReaderBook) return;
+    activeReaderBook.scrollPct = pct;
+    activeReaderBook.lastReadAt = Date.now();
+    if (activeReaderBook.savedInDb) { try { await dbPutBook(activeReaderBook); } catch (_) {} }
+  }, 350);
+});
+
+$("btn-reader-back").onclick = async () => {
+  clearTimeout(scrollSaveTimer);
+  if (activeReaderBook) {
+    const sc = $("r-scroll");
+    const maxS = Math.max(1, sc.scrollHeight - sc.clientHeight);
+    activeReaderBook.scrollPct = Math.max(0, Math.min(100, (sc.scrollTop / maxS) * 100));
+    activeReaderBook.lastReadAt = Date.now();
+    if (activeReaderBook.savedInDb) { try { await dbPutBook(activeReaderBook); } catch (_) {} }
+  }
+  $("reader-overlay").className = "reader-overlay " + readerTheme;
+  $("reader-overlay").setAttribute("aria-hidden", "true");
+  switchView("shelf");
+};
+$("btn-reader-chapters").onclick = () => $("sheet-chapters").classList.add("open");
+$("btn-close-chapters").onclick = () => $("sheet-chapters").classList.remove("open");
+$("sheet-chapters").onclick = e => { if (e.target === $("sheet-chapters")) $("sheet-chapters").classList.remove("open"); };
+$("btn-reader-style").onclick = () => $("sheet-style").classList.add("open");
+$("btn-close-style").onclick = () => $("sheet-style").classList.remove("open");
+$("sheet-style").onclick = e => { if (e.target === $("sheet-style")) $("sheet-style").classList.remove("open"); };
+$("btn-font-dec").onclick = () => { readerFontPx = Math.max(14, readerFontPx - 2); localStorage.setItem("ups_font_px", readerFontPx); applyReaderPrefs(); };
+$("btn-font-inc").onclick = () => { readerFontPx = Math.min(28, readerFontPx + 2); localStorage.setItem("ups_font_px", readerFontPx); applyReaderPrefs(); };
+document.querySelectorAll("#theme-grid .theme-btn").forEach(btn => {
+  btn.onclick = () => { readerTheme = btn.dataset.theme; localStorage.setItem("ups_theme", readerTheme); applyReaderPrefs(); };
+});
+$("btn-reader-export").onclick = () => {
+  if (!activeReaderBook) return;
+  const fn = activeReaderBook.filename || (activeReaderBook.title.toLowerCase().replace(/[^a-z0-9]+/g, "_") + ".txt");
+  triggerDownload(new Blob([utf8(activeReaderBook.text)], { type: "text/plain;charset=utf-8" }), fn);
+};
+
+// --- VIEW 2: UNLOCK (v4.4 UNIFIED SCAN-ALL + RAW PNG DECODER) ---
+let unlockFilesList = [];
+let pendingUnlockedBook = null, lastRawBlob = null, lastRawName = "unlocked.txt", lastRawText = "";
+
+function updatePinBar() {
+  const vk = $("unlock-vkey").value.trim();
+  const isFe = vk === FIRST_EDITION_VK;
+  const bar = $("pin-bar");
+  if (isFe) {
+    bar.classList.add("active");
+    $("pin-bar-title").textContent = "Pinned: 1st Edition Shelf Publisher Key";
+    $("pin-bar-sub").textContent = "Rejects unsigned or forged plates (AEYES-VK-406b38...)";
+    $("btn-toggle-fe-pin").textContent = "Unpin Key";
+  } else if (vk) {
+    bar.classList.add("active");
+    $("pin-bar-title").textContent = "Pinned: Custom Ed25519 Key Active";
+    $("pin-bar-sub").textContent = vk.slice(0, 28) + "...";
+    $("btn-toggle-fe-pin").textContent = "Clear Pin";
+  } else {
+    bar.classList.remove("active");
+    $("pin-bar-title").textContent = "Publisher Key Pin: Off (Unpinned)";
+    $("pin-bar-sub").textContent = "Tap to pin The Unburnable Shelf First Edition Ed25519 key";
+    $("btn-toggle-fe-pin").textContent = "Pin 1st Ed. Key";
+  }
+}
+$("btn-toggle-fe-pin").onclick = () => {
+  $("unlock-vkey").value = $("unlock-vkey").value.trim() ? "" : FIRST_EDITION_VK;
+  updatePinBar();
+};
+$("unlock-vkey").addEventListener("input", updatePinBar);
+$("chk-show-pass").onchange = e => { $("unlock-pass").type = e.target.checked ? "text" : "password"; };
+
+function renderUnlockChips() {
+  const wrap = $("unlock-chips"); wrap.innerHTML = "";
+  unlockFilesList.forEach((f, idx) => {
+    const c = document.createElement("span"); c.className = "chip";
+    c.innerHTML = `<span>${escapeHtml(f.name)} (${Math.round(f.size / 1024)} KB)</span><button>&times;</button>`;
+    c.querySelector("button").onclick = () => { unlockFilesList.splice(idx, 1); renderUnlockChips(); };
+    wrap.appendChild(c);
+  });
+}
+wireDropzone("dz-unlock", "in-unlock-files", files => {
+  for (const f of files) {
+    if (!unlockFilesList.some(x => x.name === f.name && x.size === f.size)) unlockFilesList.push(f);
+  }
+  renderUnlockChips();
+});
+$("btn-clear-adv").onclick = () => {
+  $("unlock-pass").value = "";
+  $("unlock-vkey").value = "";
+  $("unlock-manifest").value = "";
+  updatePinBar();
+};
+$("btn-unlock-clear").onclick = () => {
+  unlockFilesList = []; renderUnlockChips();
+  clearStatus("unlock-status"); $("unlock-audit").innerHTML = "";
+  $("unlocked-book-actions").style.display = "none";
+  $("raw-actions").style.display = "none";
+  $("unlock-raw").classList.remove("show");
+  pendingUnlockedBook = null;
+};
+function addPills(pills) {
+  const bar = $("unlock-audit"); bar.innerHTML = "";
+  for (const [cls, txt] of pills) { const sp = document.createElement("span"); sp.className = "pill " + cls; sp.textContent = txt; bar.appendChild(sp); }
+}
+
+$("btn-open-unlocked-book").onclick = () => { if (pendingUnlockedBook) openMobileReader(pendingUnlockedBook); };
+$("btn-save-unlocked-book").onclick = async () => {
+  if (!pendingUnlockedBook) return;
+  pendingUnlockedBook.savedInDb = true;
+  await dbPutBook(pendingUnlockedBook);
+  setStatus("unlock-status", "ok", `Saved "${pendingUnlockedBook.title}" to your offline Pocket Shelf!`);
+};
+$("btn-copy-raw").onclick = () => { if (lastRawText) navigator.clipboard.writeText(lastRawText); };
+$("btn-download-raw").onclick = () => { if (lastRawBlob) triggerDownload(lastRawBlob, lastRawName); };
+
+$("btn-unlock").onclick = async () => {
+  if (!unlockFilesList.length) return setStatus("unlock-status", "warn", "Choose at least one lossless .png plate first.");
+  const pass = $("unlock-pass").value;
+  const rawVk = $("unlock-vkey").value;
+  const rawMan = $("unlock-manifest").value;
+  let trustedVk = null, expectedManifest = null;
+  try {
+    if (rawVk !== "") {
+      if (rawVk !== rawVk.trim()) throw new Error("Whitespace-padded AEYES-VK pin rejected");
+      parseKey(rawVk, "VK"); trustedVk = rawVk;
+    }
+    if (rawMan !== "") {
+      if (rawMan !== rawMan.trim()) throw new Error("Whitespace-padded Manifest SHA pin rejected");
+      strictHexBytes(rawMan, 32); expectedManifest = rawMan.toLowerCase();
+    }
+  } catch (e) { return setStatus("unlock-status", "err", "[PIN ERROR] " + e.message); }
+  const pinActive = (trustedVk !== null) || (expectedManifest !== null);
+
+  $("unlocked-book-actions").style.display = "none";
+  $("raw-actions").style.display = "none";
+  $("unlock-raw").classList.remove("show");
+  $("unlock-audit").innerHTML = "";
+  pendingUnlockedBook = null;
+  setStatus("unlock-status", "info", "Decoding raw PNG scanlines & verifying signatures locally...");
+  await new Promise(r => setTimeout(r, 20));
+
+  try {
+    const loaded = [];
+    for (const f of unlockFilesList) {
+      const dec = await loadFileRgbBitExact(f);
+      loaded.push({ file: f, name: sanitizeInline(f.name), w: dec.w, h: dec.h, rgb: dec.rgb, rawPng: dec.rawPng });
+    }
+
+    // UNIFIED SCAN-ALL (v4.4): Ghost Vault + ALB2 + ASH2/ASH1 + Raw AE1!
+    const candidates = new Map();
+    const rejected = [], ghostFails = [], shares = [];
+
+    for (const item of loaded) {
+      if (pass) {
+        let gPayload = null;
+        try { gPayload = await agv1ExtractRgb(item.rgb, pass); } catch (_) {}
+        if (gPayload !== null) {
+          const gText = TD.decode(gPayload);
+          const aud = auditGhostPayloadV44(gText, trustedVk, expectedManifest);
+          if (aud.ok) {
+            if (!candidates.has(aud.cid)) candidates.set(aud.cid, { type: "GHOST", item, aud });
+          } else {
+            ghostFails.push(`${item.name}: ${aud.summary}`);
+            rejected.push(`${item.name}: Ghost audit failed (${aud.summary})`);
+          }
+        }
+      }
+
+      let raw = null;
+      try { raw = await ae1ExtractRgb(item.rgb, pass); }
+      catch (e) { if (!pass) rejected.push(`${item.name}: ${e.message}`); continue; }
+
+      const magic = TD.decode(raw.subarray(0, 4));
+      if (magic === "ALB2") {
+        try {
+          const book = unpackAlb2(raw, trustedVk, expectedManifest);
+          const cid = `book:${book.manifestSha}:${book.meta.sha256}`;
+          if (!candidates.has(cid)) candidates.set(cid, { type: "SINGLE_PLATE", items: [item], xs: null, book });
+        } catch (e) { rejected.push(`${item.name}: ALB2 rejected (${e.message})`); }
+        continue;
+      }
+      if ((magic === "ASH1" || magic === "ASH2") && raw.length >= 19) {
+        const did = raw.subarray(4, 12), didHex = bytesToHex(did);
+        const m = raw[12], n = raw[13], x = raw[14], slen = readU32be(raw, 15);
+        if (m < 2 || m > n || n > 255 || x < 1 || x > n) { rejected.push(`${item.name}: illegal Shamir params`); continue; }
+        let sb;
+        if (magic === "ASH2") {
+          if (raw.length !== 19 + 96 + slen) { rejected.push(`${item.name}: malformed ASH2`); continue; }
+          const pvk = raw.subarray(19, 51), sig = raw.subarray(51, 115); sb = raw.subarray(115);
+          const pvkStr = fmtKey("VK", pvk);
+          if (!ed25519Verify(pvk, ash2ShareSigMsg(did, m, n, x, sb), sig)) { rejected.push(`${item.name}: ASH2 x=${x} sig INVALID`); continue; }
+          if (trustedVk !== null && pvkStr !== trustedVk) { rejected.push(`${item.name}: ASH2 x=${x} untrusted publisher`); continue; }
+        } else {
+          if (pinActive) { rejected.push(`${item.name}: unsigned ASH1 rejected under active pin`); continue; }
+          if (raw.length !== 19 + slen) { rejected.push(`${item.name}: malformed ASH1`); continue; }
+          sb = raw.subarray(19);
+        }
+        shares.push({ item, dropId: didHex, m, n, x, slen, bytes: sb });
+      } else {
+        if (pinActive) rejected.push(`${item.name}: unsigned raw AE1! rejected under pin`);
+        else {
+          const cid = "raw_ae1:" + bytesToHex(sha256(raw));
+          if (!candidates.has(cid)) candidates.set(cid, { type: "RAW_AE1", item, raw });
+        }
+      }
+    }
+
+    // Evaluate ALL Shelf combinations (NO early break!)
+    const groups = new Map();
+    for (const s of shares) {
+      const k = `${s.dropId}|${s.m}|${s.n}|${s.slen}`;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(s);
+    }
+    const groupVerifyFails = [], lockedGroups = [];
+    for (const [k, slist] of groups.entries()) {
+      const [didHex, mStr, nStr, slStr] = k.split("|");
+      const m = Number(mStr), n = Number(nStr), slen = Number(slStr);
+      const ux = new Set(slist.map(c => c.x)).size;
+      if (ux < m) { lockedGroups.push({ didHex, ux, m, n, slen }); continue; }
+      let matched = false; const cerrs = [];
+      for (const combo of combinations(slist, m)) {
+        const xs = combo.map(c => c.x);
+        if (new Set(xs).size !== m) continue;
+        try {
+          const recAlb2 = await zlibDecompressBounded(shamirCombine(combo.map(c => ({ x: c.x, bytes: c.bytes }))));
+          const book = unpackAlb2(recAlb2, trustedVk, expectedManifest, didHex, m, n);
+          const cid = `book:${book.manifestSha}:${book.meta.sha256}`;
+          if (!candidates.has(cid)) candidates.set(cid, { type: "UNBURNABLE_SHELF", items: combo.map(c => c.item), xs, book });
+          matched = true;
+        } catch (e) { cerrs.push(`x=[${xs.join(",")}]: ${e.message}`); }
+      }
+      if (!matched) groupVerifyFails.push({ didHex, ux, m, n, cerrs });
+    }
+
+    // Ambiguity guard
+    if (candidates.size > 1) {
+      addPills([["fail", `AMBIGUOUS: ${candidates.size} distinct payloads`]]);
+      return setStatus("unlock-status", "err", `[AMBIGUOUS] ${candidates.size} distinct payloads qualified across the selected files; refusing to silently choose.`);
+    }
+
+    if (candidates.size === 1) {
+      const cand = candidates.values().next().value;
+      if (cand.type === "GHOST") {
+        const a = cand.aud;
+        const pCls = a.trust === "PINNED_VERIFIED" ? "pass" : (a.trust === "SELF_SIGNED" ? "warn" : "fail");
+        const pLbl = a.trust === "PINNED_VERIFIED" ? "VERIFIED (PINNED)" : (a.trust === "SELF_SIGNED" ? "SELF-SIGNED (SIGNER NOT PINNED)" : "UNVERIFIED");
+        const pills = [[pCls, pLbl], ["gold", cand.item.rawPng ? "Raw PNG Exact" : "Canvas Decode"]];
+        if (a.audit) {
+          pills.push(["pass", `Schema: ${a.audit.schema}`]);
+          pills.push(["pass", `Chain: ${a.audit.links}`]);
+          pills.push(["pass", `ManifestSHA: ${a.audit.manifestSha.slice(0, 12)}...`]);
+        }
+        addPills(pills);
+        setStatus("unlock-status", a.trust === "PINNED_VERIFIED" ? "ok" : "warn", `Unlocked ${cand.item.name} (${pLbl}).`);
+        $("unlock-raw").textContent = a.text;
+        $("unlock-raw").classList.add("show");
+        $("raw-actions").style.display = "flex";
+        lastRawText = a.text;
+        lastRawBlob = new Blob([utf8(a.text)], { type: "text/plain;charset=utf-8" });
+        lastRawName = cand.item.name.replace(/\.png$/i, "") + "_unlocked.txt";
+        return;
+      }
+      if (cand.type === "SINGLE_PLATE" || cand.type === "UNBURNABLE_SHELF") {
+        const b = cand.book, m = b.meta;
+        const text = TD.decode(b.bookBytes);
+        const trust = (b.publisherOk && trustedVk !== null) ? "PINNED_VERIFIED"
+          : (b.publisherOk && expectedManifest !== null) ? "MANIFEST_ONLY_PINNED"
+          : b.publisherOk ? "SELF_SIGNED" : "UNVERIFIED";
+        const tCls = trust === "PINNED_VERIFIED" ? "pass" : (trust === "UNVERIFIED" ? "fail" : "warn");
+        const tLbl = trust === "PINNED_VERIFIED" ? "VERIFIED (PINNED)"
+          : trust === "MANIFEST_ONLY_PINNED" ? "MANIFEST-PINNED (SIGNER NOT PINNED)"
+          : trust === "SELF_SIGNED" ? "SELF-SIGNED (SIGNER NOT PINNED)" : "UNVERIFIED";
+        const pills = [
+          [tCls, tLbl],
+          ["pass", cand.type === "SINGLE_PLATE" ? "SINGLE-PLATE (ALB2)" : `SHELF ${m.m}-of-${m.n} (x=${cand.xs.join(",")})`],
+          ["gold", cand.items[0].rawPng ? "Raw PNG Exact" : "Canvas Decode"],
+          ["pass", `SHA-256: ${m.sha256.slice(0, 12)}...`],
+        ];
+        if (rejected.length) pills.push(["warn", `Ignored ${rejected.length} invalid`]);
+        addPills(pills);
+
+        const thumb = await makeCoverThumbDataUrl(cand.items[0].file, 320);
+        const existing = await dbGetBook(m.sha256).catch(() => null);
+        const rec = {
+          id: m.sha256,
+          title: sanitizeInline(m.title),
+          author: sanitizeInline(m.author),
+          year: m.year || "",
+          filename: sanitizeInline(m.filename || "book.txt"),
+          text,
+          wordCount: text.trim().split(/\s+/).filter(Boolean).length,
+          trust,
+          manifestSha: b.manifestSha,
+          coverThumb: thumb || (existing ? existing.coverThumb : ""),
+          scrollPct: existing ? existing.scrollPct : 0,
+          addedAt: existing ? existing.addedAt : Date.now(),
+          lastReadAt: Date.now(),
+          savedInDb: false,
+        };
+        if ($("chk-autosave").checked) {
+          rec.savedInDb = true;
+          await dbPutBook(rec);
+        }
+        pendingUnlockedBook = rec;
+        $("unlocked-book-actions").style.display = "flex";
+        $("btn-save-unlocked-book").style.display = rec.savedInDb ? "none" : "inline-flex";
+        setStatus("unlock-status", trust === "PINNED_VERIFIED" ? "ok" : "warn",
+          `Unlocked "${rec.title}" by ${rec.author} (${rec.wordCount.toLocaleString()} words)${rec.savedInDb ? " — saved to your offline Pocket Shelf!" : "!"}` +
+          (rejected.length ? `\nIgnored invalid plates: ${rejected.join("; ")}` : "")
+        );
+        return;
+      }
+      if (cand.type === "RAW_AE1") {
+        const txt = TD.decode(cand.raw);
+        addPills([["warn", "UNVERIFIED (RAW AE1!)"], ["gold", `${cand.raw.length.toLocaleString()} B`]]);
+        setStatus("unlock-status", "warn", `Unlocked raw AE1! payload from ${cand.item.name} (UNVERIFIED).`);
+        $("unlock-raw").textContent = txt;
+        $("unlock-raw").classList.add("show");
+        $("raw-actions").style.display = "flex";
+        lastRawText = txt; lastRawBlob = new Blob([cand.raw], { type: "application/octet-stream" }); lastRawName = "unlocked_ae1.bin";
+        return;
+      }
+    }
+
+    // Zero qualifying candidates
+    if (ghostFails.length) {
+      addPills([["fail", "BLOCKED — AUDIT FAILED"]]);
+      return setStatus("unlock-status", "err", "BLOCKED — Payload withheld:\n" + ghostFails.join("\n"));
+    }
+    if (groupVerifyFails.length) {
+      const g = groupVerifyFails[0];
+      addPills([["fail", "VERIFICATION FAILED"]]);
+      return setStatus("unlock-status", "err", `[VERIFICATION FAILED] Reconstructed ${g.ux} of ${g.m} required plates for drop ${g.didHex}, but inner ALB2 verification failed:\n${g.cerrs.join("\n")}`);
+    }
+    if (lockedGroups.length) {
+      const g = lockedGroups[0];
+      addPills([["gold", `LOCKED: ${g.ux} of ${g.m} plates`], ["pass", "0 Content Bits Leaked"]]);
+      return setStatus("unlock-status", "warn", `LOCKED (${g.ux} of ${g.m} valid plates for drop ${g.didHex}). Select ${g.m - g.ux} more plate(s) from this triptych to unlock!`);
+    }
+    setStatus("unlock-status", "err", "Could not unlock with current passphrase/pins.\n" + (rejected.length ? rejected.join("\n") : "Make sure you selected the original uncompressed .png file from Files/Downloads."));
+  } catch (e) {
+    setStatus("unlock-status", "err", "Unlock error: " + e.message);
+  }
+};
+
+// --- VIEW 3: FORGE STUDIO ---
+document.querySelectorAll("#forge-seg button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#forge-seg button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".forge-pane").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    $("fp-" + btn.dataset.fp).classList.add("active");
+  };
+});
+
+let singleCoverFile = null, shelfCoverFiles = [], ghostCoverFile = null, lastShelfSums = "";
+wireDropzone("dz-single-cover", "in-single-cover", f => { singleCoverFile = f[0]; $("single-cover-name").textContent = f[0].name; });
+wireDropzone("dz-ghost-cover", "in-ghost-cover", f => { ghostCoverFile = f[0]; $("ghost-cover-name").textContent = f[0].name; });
+function renderShelfForgeChips() {
+  const w = $("shelf-cover-chips"); w.innerHTML = "";
+  shelfCoverFiles.forEach((f, i) => {
+    const c = document.createElement("span"); c.className = "chip";
+    c.innerHTML = `<span>Folio ${i + 1}: ${escapeHtml(f.name)}</span><button>&times;</button>`;
+    c.querySelector("button").onclick = () => { shelfCoverFiles.splice(i, 1); renderShelfForgeChips(); };
+    w.appendChild(c);
+  });
+}
+wireDropzone("dz-shelf-covers", "in-shelf-covers", f => { shelfCoverFiles.push(...f); renderShelfForgeChips(); });
+
+$("btn-gen-key-single").onclick = () => {
+  const { sk, vk } = ed25519Keygen();
+  $("sb-sign-sk").value = fmtKey("SK", sk);
+  setStatus("single-key-out", "info", `PUBLIC (share & pin): ${fmtKey("VK", vk)}\nPRIVATE (keep secret): ${fmtKey("SK", sk)}`);
+};
+$("btn-gen-key-shelf").onclick = () => {
+  const { sk, vk } = ed25519Keygen();
+  $("sh-sign-sk").value = fmtKey("SK", sk);
+  setStatus("shelf-key-out", "info", `PUBLIC (share & pin): ${fmtKey("VK", vk)}\nPRIVATE (keep secret): ${fmtKey("SK", sk)}`);
+};
+$("btn-dl-sums").onclick = () => { if (lastShelfSums) triggerDownload(new Blob([lastShelfSums], { type: "text/plain" }), "SHA256SUMS.txt"); };
+
+$("btn-mint-single").onclick = async () => {
+  if (!singleCoverFile) return setStatus("single-status", "warn", "Choose a cover image first.");
+  setStatus("single-status", "info", "Encrypting & embedding via LSB Matching (±1)...");
+  $("single-output").innerHTML = "";
+  await new Promise(r => setTimeout(r, 20));
+  try {
+    const f = $("in-sb-file").files[0];
+    let rawBytes, fname;
+    if (f) { rawBytes = new Uint8Array(await f.arrayBuffer()); fname = f.name; }
+    else { const t = $("single-text").value; if (!t.trim()) throw new Error("Upload a file or paste text."); rawBytes = utf8(t); fname = "book.txt"; }
+    if ($("sb-strip-pg").checked && /\.(txt|md)$/i.test(fname)) rawBytes = utf8(stripGutenberg(TD.decode(rawBytes)));
+    const title = $("sb-title").value.trim() || fname.replace(/\.[^.]+$/, "");
+    const author = $("sb-author").value.trim() || "Unknown";
+    const year = parseInt($("sb-year").value, 10) || 0;
+    const payload = packAlb2(rawBytes, title, author, year, fname, "single-plate", bytesToHex(randomBytes(8)), 1, 1, $("sb-sign-sk").value.trim());
+    const res = await ae1EmbedPng(singleCoverFile, payload, $("single-pass").value, true, $("single-upscale").checked);
+    const outName = title.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_single.png";
+    setStatus("single-status", "ok", `Minted ${outName} (${res.w}×${res.h}, PSNR=${res.psnrDb} dB, fill=${res.fillPct}%, LSB Matching ±1)\nPNG SHA-256: ${res.pngSha256}`);
+    const card = document.createElement("div"); card.className = "plate-card";
+    card.innerHTML = `<img src="${URL.createObjectURL(res.blob)}" /><div class="pmeta"><b>${escapeHtml(outName)}</b><br>${res.psnrDb} dB · ${res.fillPct}% fill</div>`;
+    const b = document.createElement("button"); b.className = "btn small"; b.textContent = "Download PNG"; b.onclick = () => triggerDownload(res.blob, outName);
+    card.appendChild(b); $("single-output").appendChild(card);
+  } catch (e) { setStatus("single-status", "err", "Mint failed: " + e.message); }
+};
+
+$("btn-mint-shelf").onclick = async () => {
+  const n = shelfCoverFiles.length, m = parseInt($("sh-m").value, 10);
+  if (n < 2 || m < 2 || m > n) return setStatus("shelf-status", "warn", "Choose at least 2 cover images with 2 <= M <= N.");
+  setStatus("shelf-status", "info", `Splitting ${m}-of-${n} over GF(256) & minting ${n} lossless PNG plates...`);
+  $("shelf-output").innerHTML = ""; $("btn-dl-sums").style.display = "none";
+  await new Promise(r => setTimeout(r, 20));
+  try {
+    const f = $("in-sh-file").files[0];
+    let rawBytes, fname;
+    if (f) { rawBytes = new Uint8Array(await f.arrayBuffer()); fname = f.name; }
+    else { const t = $("sh-text").value; if (!t.trim()) throw new Error("Upload a file or paste text."); rawBytes = utf8(t); fname = "book.txt"; }
+    if ($("sh-strip-pg").checked && /\.(txt|md)$/i.test(fname)) rawBytes = utf8(stripGutenberg(TD.decode(rawBytes)));
+    const title = $("sh-title").value.trim() || fname.replace(/\.[^.]+$/, "");
+    const author = $("sh-author").value.trim() || "Unknown";
+    const year = parseInt($("sh-year").value, 10) || 0;
+    const signSkStr = $("sh-sign-sk").value.trim();
+    const dropId = randomBytes(8), dropIdHex = bytesToHex(dropId);
+    const alb2 = packAlb2(rawBytes, title, author, year, fname, `${m}-of-${n}`, dropIdHex, m, n, signSkStr);
+    const compAlb2 = await zlibCompress(alb2), shares = shamirSplit(compAlb2, m, n);
+    let pubSk = null, pubVk = null;
+    if (signSkStr) { pubSk = parseKey(signSkStr, "SK"); pubVk = ed25519Keygen(pubSk).vk; }
+    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "_"), sums = [];
+    for (let i = 0; i < n; i++) {
+      const { x, bytes: sb } = shares[i];
+      const platePayload = pubSk
+        ? concatBytes(utf8("ASH2"), dropId, new Uint8Array([m, n, x]), u32be(sb.length), pubVk, ed25519Sign(pubSk, ash2ShareSigMsg(dropId, m, n, x, sb)), sb)
+        : concatBytes(utf8("ASH1"), dropId, new Uint8Array([m, n, x]), u32be(sb.length), sb);
+      const res = await ae1EmbedPng(shelfCoverFiles[i], platePayload, $("sh-pass").value, false, $("sh-upscale").checked);
+      const outName = `${slug}_folio_${x}.png`;
+      sums.push(`${res.pngSha256}  ${outName}`);
+      const card = document.createElement("div"); card.className = "plate-card";
+      card.innerHTML = `<img src="${URL.createObjectURL(res.blob)}" /><div class="pmeta"><b>${escapeHtml(outName)}</b> (x=${x})<br>${res.psnrDb} dB · ${res.fillPct}%</div>`;
+      const b = document.createElement("button"); b.className = "btn small"; b.textContent = `Download Folio ${x}`; b.onclick = () => triggerDownload(res.blob, outName);
+      card.appendChild(b); $("shelf-output").appendChild(card);
+    }
+    lastShelfSums = sums.join("\n") + "\n"; $("btn-dl-sums").style.display = "inline-flex";
+    setStatus("shelf-status", "ok", `Minted ${m}-of-${n} gallery for "${title}"!` + (pubVk ? `\nPin VK: ${fmtKey("VK", pubVk)}` : ""));
+  } catch (e) { setStatus("shelf-status", "err", "Mint failed: " + e.message); }
+};
+
+$("btn-mint-ghost").onclick = async () => {
+  if (!ghostCoverFile) return setStatus("ghost-status", "warn", "Choose a cover image first.");
+  const pa = $("gv-pass-a").value, pb = $("gv-pass-b").value, ta = $("gv-text-a").value, tb = $("gv-text-b").value;
+  if (!pa || !pb || pa === pb || !ta || !tb) return setStatus("ghost-status", "warn", "Provide distinct passphrases and payloads for both Layer A and Layer B.");
+  setStatus("ghost-status", "info", "Running BFS 2-coloring XOR-pair solver + LSB Matching (±1)...");
+  $("ghost-output").innerHTML = "";
+  await new Promise(r => setTimeout(r, 20));
+  try {
+    const { w, h, rgb } = await loadImageForForge(ghostCoverFile, 0, false), orig = new Uint8Array(rgb);
+    const ka = await agv1Keys(pa), kb = await agv1Keys(pb);
+    let solved = null, envA, envB;
+    for (let att = 0; att < 32; att++) {
+      envA = await agv1Pack(utf8(ta), pa); envB = await agv1Pack(utf8(tb), pb);
+      const ba = bytesToBits(envA), bb = bytesToBits(envB);
+      if ((ba.length + bb.length) * 2 > rgb.length) throw new Error("Combined payloads exceed cover capacity.");
+      const posA = permFromSeed(ka.posKey, rgb.length, ba.length * 2), posB = permFromSeed(kb.posKey, rgb.length, bb.length * 2);
+      const edges = [];
+      for (let i = 0; i < ba.length; i++) edges.push([posA[2 * i], posA[2 * i + 1], ba[i]]);
+      for (let i = 0; i < bb.length; i++) edges.push([posB[2 * i], posB[2 * i + 1], bb[i]]);
+      solved = solveXorGraph(edges, rgb);
+      if (solved) break;
+    }
+    if (!solved) throw new Error("XOR-pair graph failed after 32 retries.");
+    const gPos = new Int32Array(solved.size), gBits = new Uint8Array(solved.size);
+    let gi = 0; for (const [idx, val] of solved.entries()) { gPos[gi] = idx; gBits[gi] = val; gi++; }
+    lsbMatchEmbed(rgb, gPos, gBits);
+    const psnr = computePsnr(orig, rgb), blob = await rgbToPngBlob(w, h, rgb);
+    setStatus("ghost-status", "ok", `Minted Dual-Key Ghost Vault (${w}×${h}, PSNR=${psnr.toFixed(2)} dB, LSB Matching ±1)!`);
+    const card = document.createElement("div"); card.className = "plate-card";
+    card.innerHTML = `<img src="${URL.createObjectURL(blob)}" /><div class="pmeta"><b>ghost_vault_v44.png</b><br>${psnr.toFixed(2)} dB PSNR</div>`;
+    const b = document.createElement("button"); b.className = "btn small"; b.textContent = "Download PNG"; b.onclick = () => triggerDownload(blob, "ghost_vault_v44.png");
+    card.appendChild(b); $("ghost-output").appendChild(card);
+  } catch (e) { setStatus("ghost-status", "err", "Ghost Vault mint failed: " + e.message); }
+};
+
+// --- VIEW 4: 14-TEST v4.4 + RAW PNG DECODER LIVE SELF-TEST ---
+async function makeSyntheticFilteredPng(w, h, rgb) {
+  // Builds a real RFC 2083 PNG cycling through ALL 5 filter types (0..4) across rows!
+  const stride = w * 3, raw = new Uint8Array(h * (stride + 1));
+  for (let y = 0; y < h; y++) {
+    const f = y % 5;
+    raw[y * (stride + 1)] = f;
+    for (let x = 0; x < stride; x++) {
+      const v = rgb[y * stride + x];
+      const a = x >= 3 ? rgb[y * stride + x - 3] : 0;
+      const b = y > 0 ? rgb[(y - 1) * stride + x] : 0;
+      const c = (x >= 3 && y > 0) ? rgb[(y - 1) * stride + x - 3] : 0;
+      let enc;
+      if (f === 0) enc = v;
+      else if (f === 1) enc = (v - a) & 0xff;
+      else if (f === 2) enc = (v - b) & 0xff;
+      else if (f === 3) enc = (v - ((a + b) >> 1)) & 0xff;
+      else {
+        const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+        const pr = (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c);
+        enc = (v - pr) & 0xff;
+      }
+      raw[y * (stride + 1) + 1 + x] = enc;
+    }
+  }
+  const idat = await zlibCompress(raw);
+  const ihdr = concatBytes(u32be(w), u32be(h), new Uint8Array([8, 2, 0, 0, 0]));
+  const chunk = (t, d) => concatBytes(u32be(d.length), utf8(t), d, new Uint8Array(4));
+  return concatBytes(PNG_SIG, chunk("IHDR", ihdr), chunk("IDAT", idat), chunk("IEND", new Uint8Array(0)));
+}
+
+$("btn-selftest").onclick = async () => {
+  setStatus("selftest-status", "info", "Running 14-test v4.4 cryptographic & Raw PNG Decoder battery...");
+  await new Promise(r => setTimeout(r, 20));
+  const log = []; let okAll = true;
+  const check = (name, cond) => { log.push(`[${cond ? "PASS" : "FAIL"}] ${name}`); if (!cond) okAll = false; };
+  try {
+    check("01. SHA-256('abc') NIST vector", bytesToHex(sha256(utf8("abc"))) === "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+    check("02. SHA-512('abc') NIST vector", bytesToHex(sha512(utf8("abc"))).startsWith("ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a"));
+    const sk1 = strictHexBytes("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60", 32);
+    const { vk: vk1 } = ed25519Keygen(sk1), sig1 = ed25519Sign(sk1, new Uint8Array(0));
+    check("03. RFC 8032 Ed25519 Vector 1 PK + Sign + Verify", bytesToHex(vk1) === "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a" && ed25519Verify(vk1, new Uint8Array(0), sig1));
+    const smallPk = new Uint8Array(32); smallPk[0] = 1;
+    check("04. Ed25519 small-order public key rejected", !ed25519Verify(smallPk, utf8("test"), new Uint8Array(64)));
+    const sec = new Uint8Array(256); for (let i = 0; i < 256; i++) sec[i] = i;
+    const sh = shamirSplit(sec, 2, 5); let gfOk = true;
+    for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) if (!bytesEqual(shamirCombine([sh[i], sh[j]]), sec)) gfOk = false;
+    check("05. GF(256) Shamir 2-of-5 exact across all 10 pairs & 256 bytes", gfOk);
+    let x0Rej = false; try { shamirCombine([{ x: 0, bytes: sec }, sh[0]]); } catch (_) { x0Rej = true; }
+    check("06. Shamir x=0 forged coordinate rejected", x0Rej);
+    const zIn = utf8("The Unburnable Pocket Shelf v4.4 ".repeat(40));
+    check("07. RFC 1950 zlib bounded round-trip", bytesEqual(zIn, await zlibDecompressBounded(await zlibCompress(zIn))));
+    const kp = ed25519Keygen(), alb = packAlb2(zIn, "Dracula", "Bram Stoker", 1897, "d.txt", "single-plate", "0123456789abcdef", 1, 1, fmtKey("SK", kp.sk));
+    const unp = unpackAlb2(alb, fmtKey("VK", kp.vk));
+    let tamRej = false; const badAlb = new Uint8Array(alb); badAlb[badAlb.length - 1] ^= 1;
+    try { unpackAlb2(badAlb, fmtKey("VK", kp.vk)); } catch (_) { tamRej = true; }
+    check("08. ALB2 signed book verify + 1-bit tamper rejection", unp.publisherOk && tamRej);
+    const tr = new Uint8Array(2048); tr[0] = 0; tr[1] = 255; for (let i = 2; i < 2048; i++) tr[i] = 100 + (i % 50);
+    const orig = new Uint8Array(tr), pos = new Int32Array(2048), bits = new Uint8Array(2048);
+    bits[0] = 1; bits[1] = 0; for (let i = 0; i < 2048; i++) { pos[i] = i; if (i >= 2) bits[i] = (orig[i] & 1) ^ 1; }
+    lsbMatchEmbed(tr, pos, bits);
+    let pOk = (tr[0] === 1 && tr[1] === 254), pc = 0, mc = 0;
+    for (let i = 2; i < 2048; i++) { if ((tr[i] & 1) !== bits[i]) pOk = false; if (tr[i] - orig[i] === 1) pc++; else if (tr[i] - orig[i] === -1) mc++; else pOk = false; }
+    check(`09. LSB Matching (±1) clamp & symmetry (+1:${pc}, -1:${mc})`, pOk && pc > 800 && mc > 800);
+    let dRej = false, nRej = false;
+    try { parseJsonStrict('{"wake":"FAKE","wake":"REAL"}'); } catch (_) { dRej = true; }
+    try { parseJsonStrict("[".repeat(120) + "0" + "]".repeat(120)); } catch (_) { nRej = true; }
+    check("10. Strict JSON rejects duplicate keys & deep-nesting DoS", dRej && nRej);
+    let wsRej = false; try { strictHexBytes("aa bb", 2); } catch (_) { wsRej = true; }
+    check("11. Strict hex rejects embedded whitespace", wsRej);
+    // 12-13. Living Portrait v4.3 whole-manifest + scheme/chain/V4.2 downgrade checks
+    const cObj = { name: "Castor" }, cFull = bytesToHex(sha256(canonicalJson(cObj)));
+    const j1 = { n: 1, date: "2026-12-25", harbor: "Mobile", summary: "OK", codeword: "POCKET" };
+    const h1 = bytesToHex(sha256(canonicalJson({ core_sha256: cFull, prev: "0".repeat(64), jump: j1 })));
+    const vkStr = fmtKey("VK", kp.vk);
+    const lp43 = {
+      schema: "AEYES_LP_V4.3", core_sha256: cFull, core: cObj, commands: {},
+      memory: { jump_count: 1, jumps: [j1], notes: [] }, wake: "Hi",
+      provenance: { scheme: "ED25519-V4.3", genesis_vkey: vkStr, vkey: vkStr, tip_hash: h1.slice(0, 16), tip_full_hash: h1, key_rotation: null, chain: [{ n: 1, harbor: "Mobile", prev: "0".repeat(16), hash: h1.slice(0, 16), full_hash: h1, signer_vkey: vkStr, sig: bytesToHex(ed25519Sign(kp.sk, strictHexBytes(h1, 32))) }] },
+    };
+    lp43.provenance.manifest_sig = bytesToHex(ed25519Sign(kp.sk, lpManifestBytes(lp43)));
+    const msha = bytesToHex(sha256(lpManifestBytes(lp43)));
+    const vOk = verifyLivingPortraitV44(lp43, vkStr, msha);
+    const lpBadScheme = JSON.parse(JSON.stringify(lp43)); lpBadScheme.provenance.scheme = "EVIL";
+    const lpBadChain = JSON.parse(JSON.stringify(lp43)); lpBadChain.provenance.chain[0].system_note = "EVIL";
+    check("12. AEYES_LP_V4.3 whole-manifest verify + scheme/chain tamper blocked",
+      vOk.ok && vOk.pinnedMatch && vOk.manifestPinMatch && !verifyLivingPortraitV44(lpBadScheme, vkStr).ok && !verifyLivingPortraitV44(lpBadChain, vkStr).ok);
+    const lp42 = JSON.parse(JSON.stringify(lp43)); lp42.schema = "AEYES_LP_V4.2";
+    lp42.provenance.manifest_sig = bytesToHex(ed25519Sign(kp.sk, lpManifestBytes(lp42)));
+    check("13. Legacy V4.2 portrait rejected under active pin", !verifyLivingPortraitV44(lp42, vkStr).ok);
+    // 14. Pure-JS Raw PNG Decoder across ALL 5 PNG scanline filters (None, Sub, Up, Avg, Paeth)!
+    const pw = 29, ph = 25, prgb = randomBytes(pw * ph * 3);
+    const synPng = await makeSyntheticFilteredPng(pw, ph, prgb);
+    const decPng = await decodePngRawRgb(synPng);
+    check("14. Pure-JS Raw PNG Decoder bit-exact across all 5 PNG filters (0..4)", decPng.w === pw && decPng.h === ph && bytesEqual(decPng.rgb, prgb));
+
+    setStatus("selftest-status", okAll ? "ok" : "err", log.join("\n") + `\n\nOVERALL: ${okAll ? "14/14 100% GREEN ON THIS DEVICE!" : "FAILED"}`);
+  } catch (e) {
+    setStatus("selftest-status", "err", log.join("\n") + "\nERROR: " + e.message);
+  }
+};
+
+// Boot Pocket Shelf
+updatePinBar();
+renderPocketShelf();
+</script>
+</body>
+</html>

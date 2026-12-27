@@ -1,0 +1,1957 @@
+{
+  "edition": "The Unburnable Shelf — First Edition (42 Volumes)",
+  "version": "1.0.0",
+  "protocol": "ALB2 + ASH2 (GF(256) 0x11B) over AE1! with LSB Matching (±1) & RFC 8032 Ed25519",
+  "publisher_vkey": "AEYES-VK-406b3819906b9cd69f8a5a06ec8268172438fbc8938c1755af36cd25c1e44ce3",
+  "jurisdiction_note": "All 42 texts are verified U.S. Public Domain works (published 1930 or earlier, including exact U.S. Public Domain English translations). All museum cover paintings are sourced exclusively from CC0 / Open Access public-domain collections.",
+  "volumes": [
+    {
+      "vol": 1,
+      "slug": "001_dracula",
+      "title": "Dracula",
+      "author": "Bram Stoker",
+      "translator": null,
+      "year": 1897,
+      "tier": "flagship",
+      "editions": [
+        "single",
+        "2-of-3"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/345.txt.utf-8",
+      "pg_id": 345,
+      "censorship_note": "Challenged for gothic horror, occult themes, and sexuality; flagship proof-of-concept volume of The Unburnable Shelf.",
+      "cover_mode": "local_or_museum",
+      "local_covers": [
+        "dracula_cover_1_castle_ruby.png",
+        "dracula_cover_2_demeter_sapphire.png",
+        "dracula_cover_3_journal_amethyst.png"
+      ],
+      "artwork_queries": [
+        {
+          "role": "Folio 1 — Castle",
+          "aic": "gothic castle night moonlight ruins",
+          "met": "gothic ruins moonlight castle"
+        },
+        {
+          "role": "Folio 2 — Demeter",
+          "aic": "stormy sea shipwreck dark waves",
+          "met": "shipwreck storm ocean night"
+        },
+        {
+          "role": "Folio 3 — Journal",
+          "aic": "candlelight book skull still life",
+          "met": "vanitas still life books candle"
+        }
+      ]
+    },
+    {
+      "vol": 2,
+      "slug": "002_frankenstein",
+      "title": "Frankenstein; or, The Modern Prometheus",
+      "author": "Mary Shelley",
+      "translator": null,
+      "year": 1818,
+      "tier": "flagship",
+      "editions": [
+        "single",
+        "2-of-3"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/84.txt.utf-8",
+      "pg_id": 84,
+      "censorship_note": "Condemned in 19th-century reviews as impious and banned under apartheid-era censorship in South Africa (1955).",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Folio 1 — Alps",
+          "aic": "alps mountain storm fog landscape",
+          "met": "alpine mountains storm landscape",
+          "curated_works": [
+            {
+              "title": "Wanderer above the Sea of Fog",
+              "artist": "Caspar David Friedrich"
+            },
+            {
+              "title": "Mont Blanc",
+              "artist": "Albert Bierstadt"
+            },
+            {
+              "title": "The Watzmann",
+              "artist": "Caspar David Friedrich"
+            }
+          ]
+        },
+        {
+          "role": "Folio 2 — Arctic",
+          "aic": "icebergs arctic sea ship snow",
+          "met": "arctic icebergs ship sea",
+          "curated_works": [
+            {
+              "title": "The Sea of Ice",
+              "artist": "Caspar David Friedrich"
+            },
+            {
+              "title": "The Icebergs",
+              "artist": "Frederic Edwin Church"
+            },
+            {
+              "title": "Icebergs",
+              "artist": "William Bradford"
+            }
+          ]
+        },
+        {
+          "role": "Folio 3 — Prometheus",
+          "aic": "lightning storm fire night drama",
+          "met": "alchemist laboratory candlelight",
+          "curated_works": [
+            {
+              "title": "The Alchemist Discovering Phosphorus",
+              "artist": "Joseph Wright of Derby"
+            },
+            {
+              "title": "An Experiment on a Bird in the Air Pump",
+              "artist": "Joseph Wright of Derby"
+            },
+            {
+              "title": "Vesuvius from Portici",
+              "artist": "Joseph Wright of Derby"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 3,
+      "slug": "003_dorian_gray",
+      "title": "The Picture of Dorian Gray",
+      "author": "Oscar Wilde",
+      "translator": null,
+      "year": 1890,
+      "tier": "flagship",
+      "editions": [
+        "single",
+        "2-of-3"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/174.txt.utf-8",
+      "pg_id": 174,
+      "censorship_note": "Expurgated by its magazine editor before publication and read aloud by prosecutors as evidence during Oscar Wilde's 1895 trials.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Folio 1 — Portrait",
+          "aic": "young man gentleman portrait nineteenth century",
+          "met": "portrait young man velvet oil",
+          "curated_works": [
+            {
+              "title": "Dr. Pozzi at Home",
+              "artist": "John Singer Sargent"
+            },
+            {
+              "title": "Madame X",
+              "artist": "John Singer Sargent"
+            },
+            {
+              "title": "Count Robert de Montesquiou",
+              "artist": "Giovanni Boldini"
+            }
+          ]
+        },
+        {
+          "role": "Folio 2 — Mirror",
+          "aic": "mirror vanity portrait parlor",
+          "met": "mirror reflection interior portrait",
+          "curated_works": [
+            {
+              "title": "The Nightmare",
+              "artist": "Henry Fuseli"
+            },
+            {
+              "title": "Portrait of Adele Bloch-Bauer",
+              "artist": "Gustav Klimt"
+            },
+            {
+              "title": "Symphony in White",
+              "artist": "James Abbott McNeill Whistler"
+            }
+          ]
+        },
+        {
+          "role": "Folio 3 — Decadence",
+          "aic": "roses lilies dark velvet still life",
+          "met": "roses flowers dark still life",
+          "curated_works": [
+            {
+              "title": "Vase of Flowers",
+              "artist": "Odilon Redon"
+            },
+            {
+              "title": "Roses",
+              "artist": "Henri Fantin-Latour"
+            },
+            {
+              "title": "Still Life with Roses",
+              "artist": "Henri Fantin-Latour"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 4,
+      "slug": "004_we",
+      "title": "We",
+      "author": "Yevgeny Zamyatin",
+      "translator": "Gregory Zilboorg (1924)",
+      "year": 1924,
+      "tier": "flagship",
+      "editions": [
+        "single",
+        "2-of-3"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/61963.txt.utf-8",
+      "pg_id": 61963,
+      "censorship_note": "The first literary work banned by the Soviet censorship board (Glavlit, 1921); smuggled abroad to publish in English in 1924.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Folio 1 — Glass City",
+          "aic": "futurist geometric architecture city",
+          "met": "geometric abstract architecture modern",
+          "curated_works": [
+            {
+              "title": "Brooklyn Bridge",
+              "artist": "Joseph Stella"
+            },
+            {
+              "title": "Simultaneous Windows",
+              "artist": "Robert Delaunay"
+            },
+            {
+              "title": "Eiffel Tower",
+              "artist": "Robert Delaunay"
+            }
+          ]
+        },
+        {
+          "role": "Folio 2 — Machine",
+          "aic": "industrial machinery clockwork cubism",
+          "met": "modernist factory bridges geometry",
+          "curated_works": [
+            {
+              "title": "The City Rises",
+              "artist": "Umberto Boccioni"
+            },
+            {
+              "title": "Composition VIII",
+              "artist": "Wassily Kandinsky"
+            },
+            {
+              "title": "Dynamic Hieroglyphic",
+              "artist": "Gino Severini"
+            }
+          ]
+        },
+        {
+          "role": "Folio 3 — Beyond the Green Wall",
+          "aic": "green forest wilderness sunlight trees",
+          "met": "wild forest green canopy painting",
+          "curated_works": [
+            {
+              "title": "The Dream",
+              "artist": "Henri Rousseau"
+            },
+            {
+              "title": "Tiger in a Tropical Storm",
+              "artist": "Henri Rousseau"
+            },
+            {
+              "title": "The Equatorial Jungle",
+              "artist": "Henri Rousseau"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 5,
+      "slug": "005_ulysses",
+      "title": "Ulysses",
+      "author": "James Joyce",
+      "translator": null,
+      "year": 1922,
+      "tier": "flagship",
+      "editions": [
+        "single",
+        "2-of-3"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/4300.txt.utf-8",
+      "pg_id": 4300,
+      "censorship_note": "Seized and burned by the U.S. Post Office until Judge Woolsey's landmark 1933 ruling (*United States v. One Book Called Ulysses*).",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Folio 1 — Dublin",
+          "aic": "dublin city river street dusk",
+          "met": "city street bridge river dusk",
+          "curated_works": [
+            {
+              "title": "Boulevard Montmartre at Night",
+              "artist": "Camille Pissarro"
+            },
+            {
+              "title": "Starry Night Over the Rhone",
+              "artist": "Vincent van Gogh"
+            },
+            {
+              "title": "Nocturne Blue and Silver",
+              "artist": "James Abbott McNeill Whistler"
+            }
+          ]
+        },
+        {
+          "role": "Folio 2 — Odyssey",
+          "aic": "odysseus ulysses sirens greek sea",
+          "met": "ulysses sirens mediterranean sea",
+          "curated_works": [
+            {
+              "title": "Ulysses and the Sirens",
+              "artist": "John William Waterhouse"
+            },
+            {
+              "title": "Ulysses Deriding Polyphemus",
+              "artist": "Turner"
+            },
+            {
+              "title": "Ulysses and the Sirens",
+              "artist": "Herbert James Draper"
+            }
+          ]
+        },
+        {
+          "role": "Folio 3 — Nighttown",
+          "aic": "cafe night cabaret gaslight",
+          "met": "night cafe street lamps painting",
+          "curated_works": [
+            {
+              "title": "At the Moulin Rouge",
+              "artist": "Henri de Toulouse-Lautrec"
+            },
+            {
+              "title": "Cafe Terrace at Night",
+              "artist": "Vincent van Gogh"
+            },
+            {
+              "title": "Night Cafe",
+              "artist": "Vincent van Gogh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 6,
+      "slug": "006_all_quiet_on_the_western_front",
+      "title": "All Quiet on the Western Front",
+      "author": "Erich Maria Remarque",
+      "translator": "A. W. Wheen (1929)",
+      "year": 1929,
+      "tier": "flagship",
+      "editions": [
+        "single",
+        "2-of-3"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/75011.txt.utf-8",
+      "pg_id": 75011,
+      "censorship_note": "Publicly burned in the May 1933 Berlin book burnings for 'betraying the soldiers of the World War.'",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Folio 1 — Front",
+          "aic": "world war soldiers battlefield smoke",
+          "met": "battlefield soldiers smoke dusk",
+          "curated_works": [
+            {
+              "title": "Gassed",
+              "artist": "John Singer Sargent"
+            },
+            {
+              "title": "Verdun",
+              "artist": "Felix Vallotton"
+            },
+            {
+              "title": "The Battle of",
+              "artist": "Paul Nash"
+            }
+          ]
+        },
+        {
+          "role": "Folio 2 — No Man's Land",
+          "aic": "barren landscape winter mud trees",
+          "met": "desolate landscape ruined trees winter",
+          "curated_works": [
+            {
+              "title": "The Menin Road",
+              "artist": "Paul Nash"
+            },
+            {
+              "title": "Paths of Glory",
+              "artist": "Nevinson"
+            },
+            {
+              "title": "We Are Making a New World",
+              "artist": "Paul Nash"
+            }
+          ]
+        },
+        {
+          "role": "Folio 3 — Butterflies",
+          "aic": "meadow poppies summer field flowers",
+          "met": "poppies field meadow summer painting",
+          "curated_works": [
+            {
+              "title": "Poppies",
+              "artist": "Claude Monet"
+            },
+            {
+              "title": "Field with Poppies",
+              "artist": "Vincent van Gogh"
+            },
+            {
+              "title": "Poppy Field",
+              "artist": "Claude Monet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 7,
+      "slug": "007_huckleberry_finn",
+      "title": "Adventures of Huckleberry Finn",
+      "author": "Mark Twain",
+      "translator": null,
+      "year": 1884,
+      "tier": "flagship",
+      "editions": [
+        "single",
+        "2-of-3"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/76.txt.utf-8",
+      "pg_id": 76,
+      "censorship_note": "Banned by the Concord Public Library the month it was published (1885) as 'rough, coarse and inelegant' and challenged continuously ever since.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Folio 1 — Mississippi",
+          "aic": "mississippi river boat sunset",
+          "met": "riverboat american river twilight",
+          "curated_works": [
+            {
+              "title": "Fur Traders Descending the Missouri",
+              "artist": "George Caleb Bingham"
+            },
+            {
+              "title": "The Jolly Flatboatmen",
+              "artist": "George Caleb Bingham"
+            },
+            {
+              "title": "Watching the Cargo",
+              "artist": "George Caleb Bingham"
+            }
+          ]
+        },
+        {
+          "role": "Folio 2 — Raft",
+          "aic": "raft river twilight mist america",
+          "met": "flatboat river mist landscape",
+          "curated_works": [
+            {
+              "title": "Twilight in the Wilderness",
+              "artist": "Frederic Edwin Church"
+            },
+            {
+              "title": "Raftsmen Playing Cards",
+              "artist": "George Caleb Bingham"
+            },
+            {
+              "title": "View on the Catskill",
+              "artist": "Thomas Cole"
+            }
+          ]
+        },
+        {
+          "role": "Folio 3 — Starlight",
+          "aic": "moonlight river night stars reflection",
+          "met": "nocturne river moonlight landscape",
+          "curated_works": [
+            {
+              "title": "Moonlight Wood's Island Light",
+              "artist": "Winslow Homer"
+            },
+            {
+              "title": "Nocturne in Blue and Gold",
+              "artist": "James Abbott McNeill Whistler"
+            },
+            {
+              "title": "Moonlight on the",
+              "artist": "Albert Pinkham Ryder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 8,
+      "slug": "008_leaves_of_grass",
+      "title": "Leaves of Grass",
+      "author": "Walt Whitman",
+      "translator": null,
+      "year": 1855,
+      "tier": "flagship",
+      "editions": [
+        "single",
+        "2-of-3"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/1322.txt.utf-8",
+      "pg_id": 1322,
+      "censorship_note": "Cost Whitman his government job in 1865 and was officially banned in Boston in 1882 for 'obscene' celebration of the body.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Folio 1 — Meadow",
+          "aic": "tall grass meadow sunlight wildflowers",
+          "met": "american meadow grass sunlight landscape",
+          "curated_works": [
+            {
+              "title": "The Oxbow",
+              "artist": "Thomas Cole"
+            },
+            {
+              "title": "Kindred Spirits",
+              "artist": "Asher Brown Durand"
+            },
+            {
+              "title": "In the Catskills",
+              "artist": "Thomas Cole"
+            }
+          ]
+        },
+        {
+          "role": "Folio 2 — Cosmos",
+          "aic": "starry night sky clouds horizon",
+          "met": "dramatic clouds sunset sky landscape",
+          "curated_works": [
+            {
+              "title": "The Starry Night",
+              "artist": "Vincent van Gogh"
+            },
+            {
+              "title": "Aurora Borealis",
+              "artist": "Frederic Edwin Church"
+            },
+            {
+              "title": "Wheatfield with Crows",
+              "artist": "Vincent van Gogh"
+            }
+          ]
+        },
+        {
+          "role": "Folio 3 — Sea",
+          "aic": "ocean shore waves sand dawn",
+          "met": "seashore waves horizon painting",
+          "curated_works": [
+            {
+              "title": "Breezing Up",
+              "artist": "Winslow Homer"
+            },
+            {
+              "title": "The Gulf Stream",
+              "artist": "Winslow Homer"
+            },
+            {
+              "title": "Snap the Whip",
+              "artist": "Winslow Homer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 9,
+      "slug": "009_areopagitica",
+      "title": "Areopagitica",
+      "author": "John Milton",
+      "translator": null,
+      "year": 1644,
+      "tier": "flagship",
+      "editions": [
+        "single",
+        "2-of-3"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/608.txt.utf-8",
+      "pg_id": 608,
+      "censorship_note": "Published illegally without a license in 1644 to oppose English Parliament's censorship order — the founding manifesto against book burning.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Folio 1 — Library",
+          "aic": "scholar books library candle seventeenth century",
+          "met": "scholar reading books oil painting",
+          "curated_works": [
+            {
+              "title": "The Astronomer",
+              "artist": "Johannes Vermeer"
+            },
+            {
+              "title": "The Geographer",
+              "artist": "Johannes Vermeer"
+            },
+            {
+              "title": "Philosopher in Meditation",
+              "artist": "Rembrandt"
+            }
+          ]
+        },
+        {
+          "role": "Folio 2 — Athens",
+          "aic": "classical ruins temple greece sunset",
+          "met": "athens classical temple ruins landscape",
+          "curated_works": [
+            {
+              "title": "The School of Athens",
+              "artist": "Raphael"
+            },
+            {
+              "title": "The Course of Empire Consummation",
+              "artist": "Thomas Cole"
+            },
+            {
+              "title": "Landscape with the Ruins",
+              "artist": "Claude Lorrain"
+            }
+          ]
+        },
+        {
+          "role": "Folio 3 — Flame",
+          "aic": "lantern firelight interior baroque",
+          "met": "candlelight philosopher painting",
+          "curated_works": [
+            {
+              "title": "The Death of Socrates",
+              "artist": "Jacques-Louis David"
+            },
+            {
+              "title": "Oath of the Horatii",
+              "artist": "Jacques-Louis David"
+            },
+            {
+              "title": "Saint Jerome in His Study",
+              "artist": "Antonello da Messina"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 10,
+      "slug": "010_lady_chatterleys_lover",
+      "title": "Lady Chatterley's Lover",
+      "author": "D. H. Lawrence",
+      "translator": null,
+      "year": 1928,
+      "tier": "flagship",
+      "editions": [
+        "single",
+        "2-of-3"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/73144.txt.utf-8",
+      "pg_id": 73144,
+      "censorship_note": "Banned in Britain, the U.S., Australia, Japan, and India for decades until the landmark 1960 *R v Penguin Books* obscenity trial.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Folio 1 — Woodland",
+          "aic": "english woodland forest path spring",
+          "met": "woodland glade dappled sunlight trees",
+          "curated_works": [
+            {
+              "title": "The Hay Wain",
+              "artist": "John Constable"
+            },
+            {
+              "title": "The Forest of Fontainebleau",
+              "artist": "Theodore Rousseau"
+            },
+            {
+              "title": "Under the Birches",
+              "artist": "Theodore Rousseau"
+            }
+          ]
+        },
+        {
+          "role": "Folio 2 — Manor",
+          "aic": "country estate garden fog autumn",
+          "met": "english country house park landscape",
+          "curated_works": [
+            {
+              "title": "Wivenhoe Park",
+              "artist": "John Constable"
+            },
+            {
+              "title": "Salisbury Cathedral from the Meadows",
+              "artist": "John Constable"
+            },
+            {
+              "title": "Flatford Mill",
+              "artist": "John Constable"
+            }
+          ]
+        },
+        {
+          "role": "Folio 3 — Wildflowers",
+          "aic": "wildflowers forest ferns botanical",
+          "met": "spring flowers woodland painting",
+          "curated_works": [
+            {
+              "title": "The Kiss",
+              "artist": "Gustav Klimt"
+            },
+            {
+              "title": "Ophelia",
+              "artist": "John Everett Millais"
+            },
+            {
+              "title": "Water Lilies",
+              "artist": "Claude Monet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 11,
+      "slug": "011_the_age_of_reason",
+      "title": "The Age of Reason",
+      "author": "Thomas Paine",
+      "translator": null,
+      "year": 1794,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/3743.txt.utf-8",
+      "pg_id": 3743,
+      "censorship_note": "Banned in Britain for seditious blasphemy; its publishers and booksellers were imprisoned for decades.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "enlightenment astronomy globe library",
+          "met": "armillary sphere astronomy painting",
+          "curated_works": [
+            {
+              "title": "A Philosopher Lecturing on the Orrery",
+              "artist": "Joseph Wright of Derby"
+            },
+            {
+              "title": "Liberty Leading the People",
+              "artist": "Eugene Delacroix"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 12,
+      "slug": "012_the_call_of_the_wild",
+      "title": "The Call of the Wild",
+      "author": "Jack London",
+      "translator": null,
+      "year": 1903,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/215.txt.utf-8",
+      "pg_id": 215,
+      "censorship_note": "Banned in Fascist Italy and Yugoslavia (1929) and burned in Nazi Germany (1933) as 'too radical.'",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "winter snow forest wolf mountains",
+          "met": "winter snow forest twilight landscape",
+          "curated_works": [
+            {
+              "title": "Among the Sierra Nevada",
+              "artist": "Albert Bierstadt"
+            },
+            {
+              "title": "The Hunters in the Snow",
+              "artist": "Pieter Bruegel"
+            },
+            {
+              "title": "Snow Storm",
+              "artist": "Turner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 13,
+      "slug": "013_uncle_toms_cabin",
+      "title": "Uncle Tom's Cabin",
+      "author": "Harriet Beecher Stowe",
+      "translator": null,
+      "year": 1852,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/203.txt.utf-8",
+      "pg_id": 203,
+      "censorship_note": "Banned across the antebellum American South and Imperial Russia for its abolitionist indictment of slavery.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "american landscape cabin river twilight",
+          "met": "american pastoral cabin river landscape",
+          "curated_works": [
+            {
+              "title": "A Ride for Liberty",
+              "artist": "Eastman Johnson"
+            },
+            {
+              "title": "The Underground Railroad",
+              "artist": "Charles T. Webber"
+            },
+            {
+              "title": "Negro Life at the South",
+              "artist": "Eastman Johnson"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 14,
+      "slug": "014_the_communist_manifesto",
+      "title": "The Communist Manifesto",
+      "author": "Karl Marx & Friedrich Engels",
+      "translator": "Samuel Moore (1888)",
+      "year": 1848,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/61.txt.utf-8",
+      "pg_id": 61,
+      "censorship_note": "Banned in Germany (1878 & 1933), Imperial Russia, Turkey, South Korea, and dozens of regimes across two centuries.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "industrial factory foundry workers smoke",
+          "met": "iron foundry factory furnace painting",
+          "curated_works": [
+            {
+              "title": "The Iron Rolling Mill",
+              "artist": "Adolph Menzel"
+            },
+            {
+              "title": "The Fourth Estate",
+              "artist": "Giuseppe Pellizza da Volpedo"
+            },
+            {
+              "title": "The Stone Breakers",
+              "artist": "Gustave Courbet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 15,
+      "slug": "015_the_prince",
+      "title": "The Prince",
+      "author": "Niccolò Machiavelli",
+      "translator": "W. K. Marriott (1908)",
+      "year": 1532,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/1232.txt.utf-8",
+      "pg_id": 1232,
+      "censorship_note": "Placed on the Papal Index Librorum Prohibitorum in 1559 for exposing realpolitik power without pious pretense.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "florence renaissance palazzo city italy",
+          "met": "florence italy renaissance painting",
+          "curated_works": [
+            {
+              "title": "Niccolo Machiavelli",
+              "artist": "Santi di Tito"
+            },
+            {
+              "title": "Piazza della Signoria",
+              "artist": "Bernardo Bellotto"
+            },
+            {
+              "title": "View of Florence",
+              "artist": "Thomas Patch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 16,
+      "slug": "016_candide",
+      "title": "Candide",
+      "author": "Voltaire",
+      "translator": "Public Domain English Edition",
+      "year": 1759,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/19942.txt.utf-8",
+      "pg_id": 19942,
+      "censorship_note": "Ordered burned in Geneva upon release, placed on the Papal Index, and seized by U.S. Customs in Boston as late as 1929.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "eighteenth century garden rococo landscape",
+          "met": "rococo garden eighteenth century painting",
+          "curated_works": [
+            {
+              "title": "The Swing",
+              "artist": "Jean-Honore Fragonard"
+            },
+            {
+              "title": "The Embarkation for Cythera",
+              "artist": "Antoine Watteau"
+            },
+            {
+              "title": "Pilgrimage to Cythera",
+              "artist": "Antoine Watteau"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 17,
+      "slug": "017_civil_disobedience",
+      "title": "On the Duty of Civil Disobedience",
+      "author": "Henry David Thoreau",
+      "translator": null,
+      "year": 1849,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/71.txt.utf-8",
+      "pg_id": 71,
+      "censorship_note": "Removed from U.S. overseas libraries during the McCarthy era (1953) for inspiring principled nonviolent resistance.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "new england pond autumn woods",
+          "met": "new england lake forest autumn painting",
+          "curated_works": [
+            {
+              "title": "Autumn on the Hudson River",
+              "artist": "Jasper Francis Cropsey"
+            },
+            {
+              "title": "Lake George",
+              "artist": "John Frederick Kensett"
+            },
+            {
+              "title": "The Beeches",
+              "artist": "Asher Brown Durand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 18,
+      "slug": "018_madame_bovary",
+      "title": "Madame Bovary",
+      "author": "Gustave Flaubert",
+      "translator": "Eleanor Marx-Aveling (1886)",
+      "year": 1856,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/2413.txt.utf-8",
+      "pg_id": 2413,
+      "censorship_note": "Prosecuted by the French government in 1857 for 'outrage to public and religious morality' and placed on the Papal Index.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "french woman window interior nineteenth century",
+          "met": "woman reading window french painting",
+          "curated_works": [
+            {
+              "title": "Woman with a Parasol",
+              "artist": "Claude Monet"
+            },
+            {
+              "title": "Young Girl Reading",
+              "artist": "Jean-Honore Fragonard"
+            },
+            {
+              "title": "The Cradle",
+              "artist": "Berthe Morisot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 19,
+      "slug": "019_les_fleurs_du_mal",
+      "title": "The Flowers of Evil (Les Fleurs du mal)",
+      "author": "Charles Baudelaire",
+      "translator": "Cyril Scott (1909)",
+      "year": 1857,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/36098.txt.utf-8",
+      "pg_id": 36098,
+      "censorship_note": "Six poems were legally banned by a French court in 1857 for 'insulting public decency' — a ban not lifted until 1949.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "symbolist flowers nocturnal surreal redon",
+          "met": "odilon redon flowers pastel painting",
+          "curated_works": [
+            {
+              "title": "The Cyclops",
+              "artist": "Odilon Redon"
+            },
+            {
+              "title": "The Apparition",
+              "artist": "Gustave Moreau"
+            },
+            {
+              "title": "Closed Eyes",
+              "artist": "Odilon Redon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 20,
+      "slug": "020_on_liberty",
+      "title": "On Liberty",
+      "author": "John Stuart Mill",
+      "translator": null,
+      "year": 1859,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/34901.txt.utf-8",
+      "pg_id": 34901,
+      "censorship_note": "Suppressed under authoritarian regimes worldwide as the classic philosophical defense of free thought and minority dissent.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "london parliament thames fog sunset",
+          "met": "thames london sunset fog painting",
+          "curated_works": [
+            {
+              "title": "Houses of Parliament",
+              "artist": "Claude Monet"
+            },
+            {
+              "title": "The Fighting Temeraire",
+              "artist": "Turner"
+            },
+            {
+              "title": "Westminster",
+              "artist": "Claude Monet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 21,
+      "slug": "021_origin_of_species",
+      "title": "On the Origin of Species",
+      "author": "Charles Darwin",
+      "translator": null,
+      "year": 1859,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/1228.txt.utf-8",
+      "pg_id": 1228,
+      "censorship_note": "Banned from Trinity College Cambridge library upon publication and outlawed in Tennessee public schools under the 1925 Butler Act.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "tropical birds natural history flora",
+          "met": "exotic birds jungle botanical painting",
+          "curated_works": [
+            {
+              "title": "The Heart of the Andes",
+              "artist": "Frederic Edwin Church"
+            },
+            {
+              "title": "Orchids and Hummingbirds",
+              "artist": "Martin Johnson Heade"
+            },
+            {
+              "title": "Cattleya Orchid and Three Hummingbirds",
+              "artist": "Martin Johnson Heade"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 22,
+      "slug": "022_carmilla",
+      "title": "Carmilla",
+      "author": "Joseph Sheridan Le Fanu",
+      "translator": null,
+      "year": 1872,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/10007.txt.utf-8",
+      "pg_id": 10007,
+      "censorship_note": "Pioneering queer gothic vampire novella predating *Dracula* by 25 years; routinely omitted from Victorian anthologies as subversive.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "moonlight forest castle mist romantic",
+          "met": "dark forest moonlit castle painting",
+          "curated_works": [
+            {
+              "title": "The Lady of Shalott",
+              "artist": "John William Waterhouse"
+            },
+            {
+              "title": "Abbey in the Oakwood",
+              "artist": "Caspar David Friedrich"
+            },
+            {
+              "title": "Hylas and the Nymphs",
+              "artist": "John William Waterhouse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 23,
+      "slug": "023_a_dolls_house",
+      "title": "A Doll's House",
+      "author": "Henrik Ibsen",
+      "translator": "R. Farquharson Sharp",
+      "year": 1879,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/2542.txt.utf-8",
+      "pg_id": 2542,
+      "censorship_note": "Censored across 19th-century Europe (Ibsen was even forced to write an alternate ending in Germany) because Nora walks out the door.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "scandinavian interior lamp doorway",
+          "met": "nordic interior doorway quiet room",
+          "curated_works": [
+            {
+              "title": "Interior in Strandgade",
+              "artist": "Vilhelm Hammershoi"
+            },
+            {
+              "title": "Sunshine in the Drawing Room",
+              "artist": "Vilhelm Hammershoi"
+            },
+            {
+              "title": "Dust Motes Dancing in Sunbeams",
+              "artist": "Vilhelm Hammershoi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 24,
+      "slug": "024_the_kama_sutra",
+      "title": "The Kama Sutra of Vatsyayana",
+      "author": "Vatsyayana",
+      "translator": "Sir Richard Burton & Bhagavanlal Indrajit (1883)",
+      "year": 1883,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/27827.txt.utf-8",
+      "pg_id": 27827,
+      "censorship_note": "Banned in Britain and the United States for nearly 80 years after its 1883 English translation; circulated strictly via underground presses.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "indian miniature painting court garden",
+          "met": "indian miniature garden palace painting",
+          "curated_works": [
+            {
+              "title": "Radha and Krishna",
+              "artist": "Kangra"
+            },
+            {
+              "title": "Bani Thani",
+              "artist": "Nihal Chand"
+            },
+            {
+              "title": "Krishna and Radha",
+              "artist": "Pahari"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 25,
+      "slug": "025_the_yellow_wallpaper",
+      "title": "The Yellow Wallpaper",
+      "author": "Charlotte Perkins Gilman",
+      "translator": null,
+      "year": 1892,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/1952.txt.utf-8",
+      "pg_id": 1952,
+      "censorship_note": "Rejected by *The Atlantic Monthly* as 'too dreary' and condemned by medical authorities for attacking the 'rest cure' imposed on women.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "yellow gold botanical wallpaper interior",
+          "met": "gold yellow floral interior painting",
+          "curated_works": [
+            {
+              "title": "Sunflowers",
+              "artist": "Vincent van Gogh"
+            },
+            {
+              "title": "Bedroom in Arles",
+              "artist": "Vincent van Gogh"
+            },
+            {
+              "title": "The Yellow House",
+              "artist": "Vincent van Gogh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 26,
+      "slug": "026_the_awakening",
+      "title": "The Awakening",
+      "author": "Kate Chopin",
+      "translator": null,
+      "year": 1899,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/160.txt.utf-8",
+      "pg_id": 160,
+      "censorship_note": "Pulled from St. Louis library shelves upon publication and condemned as 'poison' and 'morbid' — remaining out of print for decades.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "gulf sea waves woman shore sunlight",
+          "met": "ocean waves twilight shore painting",
+          "curated_works": [
+            {
+              "title": "Impression, Sunrise",
+              "artist": "Claude Monet"
+            },
+            {
+              "title": "Northeaster",
+              "artist": "Winslow Homer"
+            },
+            {
+              "title": "The Great Wave off Kanagawa",
+              "artist": "Hokusai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 27,
+      "slug": "027_the_jungle",
+      "title": "The Jungle",
+      "author": "Upton Sinclair",
+      "translator": null,
+      "year": 1905,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/140.txt.utf-8",
+      "pg_id": 140,
+      "censorship_note": "Burned in Nazi Germany (1933) and banned in Yugoslavia, South Korea, and East Germany for its socialist labor politics.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "chicago industrial stockyards smokestacks",
+          "met": "industrial city smoke twilight painting",
+          "curated_works": [
+            {
+              "title": "Rain, Steam and Speed",
+              "artist": "Turner"
+            },
+            {
+              "title": "Coalbrookdale by Night",
+              "artist": "Loutherbourg"
+            },
+            {
+              "title": "The Ironworkers' Noontime",
+              "artist": "Thomas Anshutz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 28,
+      "slug": "028_the_great_gatsby",
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "translator": null,
+      "year": 1925,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/64317.txt.utf-8",
+      "pg_id": 64317,
+      "censorship_note": "Repeatedly challenged in U.S. schools and libraries for 'language and sexual references' despite standing as a pillar of American literature.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "fireworks night harbor jazz age lights",
+          "met": "nocturne lights harbor reflections painting",
+          "curated_works": [
+            {
+              "title": "Nocturne in Black and Gold",
+              "artist": "James Abbott McNeill Whistler"
+            },
+            {
+              "title": "The Avenue in the Rain",
+              "artist": "Childe Hassam"
+            },
+            {
+              "title": "Allies Day, May 1917",
+              "artist": "Childe Hassam"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 29,
+      "slug": "029_orlando",
+      "title": "Orlando: A Biography",
+      "author": "Virginia Woolf",
+      "translator": null,
+      "year": 1928,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "html_extract",
+      "source_url": "https://gutenberg.net.au/ebooks02/0200331h.html",
+      "fallback_url": "https://standardebooks.org/ebooks/virginia-woolf/orlando/text/single-page",
+      "pg_id": null,
+      "censorship_note": "Written as a defiant love letter to Vita Sackville-West in the same year *The Well of Loneliness* was prosecuted, slipping past British censors via fantasy.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "elizabethan portrait garden frost river",
+          "met": "english manor garden oak tree painting",
+          "curated_works": [
+            {
+              "title": "Flaming June",
+              "artist": "Frederic Leighton"
+            },
+            {
+              "title": "Lady with an Ermine",
+              "artist": "Leonardo da Vinci"
+            },
+            {
+              "title": "Portrait of a Lady",
+              "artist": "Rogier van der Weyden"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 30,
+      "slug": "030_the_well_of_loneliness",
+      "title": "The Well of Loneliness",
+      "author": "Radclyffe Hall",
+      "translator": null,
+      "year": 1928,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/73042.txt.utf-8",
+      "pg_id": 73042,
+      "censorship_note": "Ordered destroyed by a British magistrate in 1928 for depicting queer love with dignity; remained banned in the UK until 1949.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "paris evening boulevard rain reflection",
+          "met": "paris boulevard twilight painting",
+          "curated_works": [
+            {
+              "title": "Paris Street; Rainy Day",
+              "artist": "Gustave Caillebotte"
+            },
+            {
+              "title": "Rainy Day, Boston",
+              "artist": "Childe Hassam"
+            },
+            {
+              "title": "In a Cafe",
+              "artist": "Edgar Degas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 31,
+      "slug": "031_a_farewell_to_arms",
+      "title": "A Farewell to Arms",
+      "author": "Ernest Hemingway",
+      "translator": null,
+      "year": 1929,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/75201.txt.utf-8",
+      "pg_id": 75201,
+      "censorship_note": "Banned in Boston (1929), Ireland (1939), and Fascist Italy (until 1948) for its stark depiction of war, retreat, and love.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "italian alps rain lake mountains",
+          "met": "northern italy lake mountains rain",
+          "curated_works": [
+            {
+              "title": "Grand Canal",
+              "artist": "Canaletto"
+            },
+            {
+              "title": "Lake Como",
+              "artist": "Corot"
+            },
+            {
+              "title": "Storm on the Sea of Galilee",
+              "artist": "Rembrandt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 32,
+      "slug": "032_the_decameron",
+      "title": "The Decameron",
+      "author": "Giovanni Boccaccio",
+      "translator": "J. M. Rigg (1903)",
+      "year": 1353,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/23700.txt.utf-8",
+      "pg_id": 23700,
+      "censorship_note": "Burned in Savonarola's 1497 Bonfire of the Vanities, placed on the Papal Index, and seized by U.S. Customs until 1931.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "tuscany cypress hills renaissance villa",
+          "met": "italian renaissance garden feast painting",
+          "curated_works": [
+            {
+              "title": "A Tale from Decameron",
+              "artist": "John William Waterhouse"
+            },
+            {
+              "title": "Primavera",
+              "artist": "Sandro Botticelli"
+            },
+            {
+              "title": "The Enchanted Garden",
+              "artist": "John William Waterhouse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 33,
+      "slug": "033_gullivers_travels",
+      "title": "Gulliver's Travels",
+      "author": "Jonathan Swift",
+      "translator": null,
+      "year": 1726,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/829.txt.utf-8",
+      "pg_id": 829,
+      "censorship_note": "Denounced in Ireland and England as 'wicked and obscene' and heavily censored for two centuries for its savage satire of empire and war.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "tall sailing ship storm eighteenth century",
+          "met": "sailing ship sea voyage eighteenth century",
+          "curated_works": [
+            {
+              "title": "The Ninth Wave",
+              "artist": "Ivan Aivazovsky"
+            },
+            {
+              "title": "The Shipwreck",
+              "artist": "Turner"
+            },
+            {
+              "title": "The Raft of the Medusa",
+              "artist": "Theodore Gericault"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 34,
+      "slug": "034_vindication_rights_of_woman",
+      "title": "A Vindication of the Rights of Woman",
+      "author": "Mary Wollstonecraft",
+      "translator": null,
+      "year": 1792,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/3420.txt.utf-8",
+      "pg_id": 3420,
+      "censorship_note": "Vilified by the British establishment as revolutionary sedition and suppressed from respectable reading lists for a century.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "woman reading book portrait eighteenth century",
+          "met": "portrait woman reading eighteenth century",
+          "curated_works": [
+            {
+              "title": "Mary Wollstonecraft",
+              "artist": "John Opie"
+            },
+            {
+              "title": "Self-Portrait in a Straw Hat",
+              "artist": "Vigee Le Brun"
+            },
+            {
+              "title": "Self-Portrait",
+              "artist": "Artemisia Gentileschi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 35,
+      "slug": "035_narrative_frederick_douglass",
+      "title": "Narrative of the Life of Frederick Douglass",
+      "author": "Frederick Douglass",
+      "translator": null,
+      "year": 1845,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/23.txt.utf-8",
+      "pg_id": 23,
+      "censorship_note": "Suppressed across slaveholding states (forcing Douglass to flee to Britain after publication) and still challenged in school curricula.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "chesapeake bay dawn harbor sailing",
+          "met": "sunrise harbor calm sea painting",
+          "curated_works": [
+            {
+              "title": "Landscape with Rainbow",
+              "artist": "Robert S. Duncanson"
+            },
+            {
+              "title": "Blue Hole, Flood Waters",
+              "artist": "Robert S. Duncanson"
+            },
+            {
+              "title": "The Slave Ship",
+              "artist": "Turner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 36,
+      "slug": "036_alices_adventures_in_wonderland",
+      "title": "Alice's Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "translator": null,
+      "year": 1865,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/11.txt.utf-8",
+      "pg_id": 11,
+      "censorship_note": "Banned in Hunan Province, China (1931) on the official grounds that 'animals should not use human language.'",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "rabbit woodland whimsical garden fairy",
+          "met": "fantasy garden dreamscape flowers painting",
+          "curated_works": [
+            {
+              "title": "The Fairy Feller's Master-Stroke",
+              "artist": "Richard Dadd"
+            },
+            {
+              "title": "The Quarrel of Oberon and Titania",
+              "artist": "Joseph Noel Paton"
+            },
+            {
+              "title": "The Garden of Earthly Delights",
+              "artist": "Hieronymus Bosch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 37,
+      "slug": "037_the_souls_of_black_folk",
+      "title": "The Souls of Black Folk",
+      "author": "W. E. B. Du Bois",
+      "translator": null,
+      "year": 1903,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/408.txt.utf-8",
+      "pg_id": 408,
+      "censorship_note": "Targeted by Jim Crow censors and modern school book bans for its fearless analysis of the color line and double consciousness.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "henry ossawa tanner landscape twilight",
+          "met": "henry ossawa tanner moonlight painting",
+          "curated_works": [
+            {
+              "title": "The Banjo Lesson",
+              "artist": "Henry Ossawa Tanner"
+            },
+            {
+              "title": "The Thankful Poor",
+              "artist": "Henry Ossawa Tanner"
+            },
+            {
+              "title": "Sand Dunes at Sunset",
+              "artist": "Henry Ossawa Tanner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 38,
+      "slug": "038_the_iron_heel",
+      "title": "The Iron Heel",
+      "author": "Jack London",
+      "translator": null,
+      "year": 1908,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/1164.txt.utf-8",
+      "pg_id": 1164,
+      "censorship_note": "Burned alongside Jack London's works in Nazi Germany (1933) for warning against oligarchic dictatorship.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "red sunset iron bridge city smoke",
+          "met": "steel bridge smoke sunset painting",
+          "curated_works": [
+            {
+              "title": "The Tower of Babel",
+              "artist": "Pieter Bruegel"
+            },
+            {
+              "title": "Pandemonium",
+              "artist": "John Martin"
+            },
+            {
+              "title": "The Great Day of His Wrath",
+              "artist": "John Martin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 39,
+      "slug": "039_a_room_of_ones_own",
+      "title": "A Room of One's Own",
+      "author": "Virginia Woolf",
+      "translator": null,
+      "year": 1929,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "html_extract",
+      "source_url": "https://gutenberg.net.au/ebooks02/0200791h.html",
+      "fallback_url": null,
+      "pg_id": null,
+      "censorship_note": "Challenged for its frank discussion of women's independence, literary erasure, and same-sex affection ('Chloe liked Olivia').",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "writing desk sunlit room window books",
+          "met": "sunlit interior writing desk painting",
+          "curated_works": [
+            {
+              "title": "Girl Reading a Letter at an Open Window",
+              "artist": "Johannes Vermeer"
+            },
+            {
+              "title": "Woman in Blue Reading a Letter",
+              "artist": "Johannes Vermeer"
+            },
+            {
+              "title": "The Milkmaid",
+              "artist": "Johannes Vermeer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 40,
+      "slug": "040_as_i_lay_dying",
+      "title": "As I Lay Dying",
+      "author": "William Faulkner",
+      "translator": null,
+      "year": 1930,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "html_extract",
+      "source_url": "https://standardebooks.org/ebooks/william-faulkner/as-i-lay-dying/text/single-page",
+      "fallback_url": null,
+      "pg_id": null,
+      "censorship_note": "Entered U.S. Public Domain in 2026; repeatedly banned in U.S. school districts for profanity, abortion themes, and 'questioning God.'",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "rural wagon river flood storm landscape",
+          "met": "country road storm river valley painting",
+          "curated_works": [
+            {
+              "title": "The Gleaners",
+              "artist": "Jean-Francois Millet"
+            },
+            {
+              "title": "The Angelus",
+              "artist": "Jean-Francois Millet"
+            },
+            {
+              "title": "The Cotton Pickers",
+              "artist": "Winslow Homer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 41,
+      "slug": "041_the_scarlet_letter",
+      "title": "The Scarlet Letter",
+      "author": "Nathaniel Hawthorne",
+      "translator": null,
+      "year": 1850,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/25344.txt.utf-8",
+      "pg_id": 25344,
+      "censorship_note": "Banned in Imperial Russia and challenged for 175 years in U.S. schools for exposing puritanical hypocrisy and public shaming.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "crimson rose forest autumn twilight",
+          "met": "red cloak forest seventeenth century",
+          "curated_works": [
+            {
+              "title": "Pilgrims Going to Church",
+              "artist": "George Henry Boughton"
+            },
+            {
+              "title": "The Soul of the Rose",
+              "artist": "John William Waterhouse"
+            },
+            {
+              "title": "The Accolade",
+              "artist": "Edmund Leighton"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vol": 42,
+      "slug": "042_the_starry_messenger",
+      "title": "The Sidereal Messenger (Sidereus Nuncius)",
+      "author": "Galileo Galilei",
+      "translator": "Edward Stafford Carlos (1880)",
+      "year": 1610,
+      "tier": "collector",
+      "editions": [
+        "single"
+      ],
+      "source_type": "gutenberg_us",
+      "source_url": "https://www.gutenberg.org/ebooks/46036.txt.utf-8",
+      "pg_id": 46036,
+      "censorship_note": "Volume #042 — Galileo's telescopic discovery of Jupiter's moons and lunar mountains, launching the clash that placed his astronomy on the Papal Index until 1835.",
+      "cover_mode": "museum",
+      "artwork_queries": [
+        {
+          "role": "Cover",
+          "aic": "night sky moon stars observatory",
+          "met": "celestial globe night sky stars painting",
+          "curated_works": [
+            {
+              "title": "Astronomical Observations",
+              "artist": "Donato Creti"
+            },
+            {
+              "title": "Moonrise by the Sea",
+              "artist": "Caspar David Friedrich"
+            },
+            {
+              "title": "Two Men Contemplating the Moon",
+              "artist": "Caspar David Friedrich"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
