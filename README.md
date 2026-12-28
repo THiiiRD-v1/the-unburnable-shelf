@@ -3,7 +3,7 @@
 ### 42 Banned & Challenged Public-Domain Classics Preserved Inside Lossless Museum Paintings — Readable 100% Offline in Your Browser or Pocket
 
 [![Live Pocket Shelf PWA](https://img.shields.io/badge/Launch%20Pocket%20Shelf-100%25%20Offline%20PWA-d8b25a.svg)](https://thiiird-v1.github.io/the-unburnable-shelf/)
-[![First Edition](https://img.shields.io/badge/First%20Edition-42%20Volumes%20%C2%B7%2072%20Plates-a374ff.svg)](docs/AUDIT_REPORT.md)
+[![First Edition](https://img.shields.io/badge/First%20Edition-42%20Volumes%20%C2%B7%2072%20Plates-a374ff.svg)](https://github.com/THiiiRD-v1/the-unburnable-shelf/releases/latest)
 [![Stealth Audit](https://img.shields.io/badge/Blind%20RS--Analysis-1.34%25%20Mean%20%7Cp%7C-3ad29f.svg)](docs/AUDIT_REPORT.md)
 [![PSNR](https://img.shields.io/badge/Visual%20Fidelity-55.54%20dB%20Mean%20PSNR-2563eb.svg)](docs/AUDIT_REPORT.md)
 [![Security Suite](https://img.shields.io/badge/v4.4%20Security%20Tests-27%2F27%20PASS%20(python%20--O)-16a34a.svg)](tests/test_v44_security.py)
