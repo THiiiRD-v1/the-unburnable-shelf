@@ -12,16 +12,26 @@
 
 > **Joseph B. Tufano** (`THiiiRD-v1`) · Part of the **`/eɪ/eyes/∃!`** (*For A(eye)s Only*) cryptographic pixel-vault ecosystem · First Edition `v1.0.0` (December 2026)
 
+<p align="center">
+  <a href="https://thiiird-v1.github.io/the-unburnable-shelf/">
+    <img src="assets/unburnable_shelf_hero.png" alt="The Unburnable Shelf — First Edition v1.0.0: 42 Banned & Challenged Public-Domain Classics Inside 72 Lossless Museum Paintings" width="100%"/>
+  </a>
+</p>
+
 ---
 
 ## What Is The Unburnable Shelf?
 
 **The Unburnable Shelf** is an open-source, zero-server preservation library and offline mobile e-reader that encodes **42 historically banned, burned, or challenged U.S. Public Domain books** directly into the pixels of lossless Public Domain / CC0 museum paintings.
 
-* **Invisible to the Naked Eye & Blind Steganalysis:** Every book is encrypted, authenticated, and embedded using CSPRNG **LSB Matching (±1)** across museum oil paintings pre-screened through a clean-RS quality gate—achieving **`55.54 dB`** mean PSNR and **`1.34%`** mean blind Fridrich–Goljan–Du RS-Analysis across all 72 minted plates.
-* **2-of-3 Mathematical Museum Triptychs (Flagship Volumes 001–010):** The top ten flagship works are split across **three distinct museum paintings** over **GF(256) Shamir Secret Sharing (`0x11B`)**. Any **2 of the 3** paintings reconstruct the entire novel bit-for-bit; lose, block, or delete any one painting and not a single word is lost. Inspect any single painting alone and mathematically **zero content bits** of the book exist inside it.
-* **Installable Offline Mobile Pocket Reader (iPhone & Android, $0, Zero App Store):** Launch **[The Unburnable Pocket Shelf](https://thiiird-v1.github.io/the-unburnable-shelf/)** directly from GitHub Pages, tap **Add to Home Screen / Install App**, flip on **Airplane Mode**, and read your saved museum-painting bookshelf forever—powered by a **Pure-JS Raw PNG Decoder** that bypasses mobile `<canvas>` Display-P3 color-space conversion so every pixel LSB decodes bit-exact on both iOS and Android.
-* **Cryptographically Signed & Fail-Closed (`v4.4`):** Every single-plate manifest (`ALB2`) and every triptych folio (`ASH2`) is signed with **RFC 8032 Ed25519** (with small-order point rejection). Pin the First Edition publisher key below to guarantee every word came untouched from the First Edition release.
+- **Invisible to the Naked Eye & Blind Steganalysis:** Every book is encrypted, authenticated, and embedded using CSPRNG **LSB Matching (±1)** across museum oil paintings pre-screened through a clean-RS quality gate—achieving **`55.54 dB`** mean PSNR and **`1.34%`** mean blind Fridrich–Goljan–Du RS-Analysis across all 72 minted plates.
+- **2-of-3 Mathematical Museum Triptychs (Flagship Volumes 001–010):** The top ten flagship works are split across **three distinct museum paintings** over **GF(256) Shamir Secret Sharing (`0x11B`)**. Any **2 of the 3** paintings reconstruct the entire novel bit-for-bit; lose, block, or delete any one painting and not a single word is lost. Inspect any single painting alone and mathematically **zero content bits** of the book exist inside it.
+- **Installable Offline Mobile Pocket Reader (iPhone & Android, $0, Zero App Store):** Launch **[The Unburnable Pocket Shelf](https://thiiird-v1.github.io/the-unburnable-shelf/)** (`v4.4.1`) directly from GitHub Pages, tap **Add to Home Screen / Install App**, flip on **Airplane Mode**, and read your saved museum-painting bookshelf forever—powered by a **Pure-JS Raw PNG Decoder** that bypasses mobile `<canvas>` Display-P3 color-space conversion so every pixel LSB decodes bit-exact on both iOS and Android.
+- **Cryptographically Signed & Fail-Closed (`v4.4`):** Every single-plate manifest (`ALB2`) and every triptych folio (`ASH2`) is signed with **RFC 8032 Ed25519** (with small-order point rejection). Pin the First Edition publisher key below to guarantee every word came untouched from the First Edition release.
+
+<p align="center">
+  <img src="assets/how_it_works_triptych.png" alt="How a 2-of-3 Unburnable Museum Triptych Works: ALB2 Seal & Sign -> 3 ASH2 Lossless PNG Folios -> Offline Pure-JS Raw PNG Unlock" width="100%"/>
+</p>
 
 ---
 
@@ -38,21 +48,21 @@ AEYES-VK-406b3819906b9cd69f8a5a06ec8268172438fbc8938c1755af36cd25c1e44ce3
 ## Quick Start: Read Offline in 60 Seconds
 
 ### 1. Download the Lossless Plates (GitHub Releases `v1.0.0`)
-Because lossless museum-grade PNGs are large binary files, the minted plates live in **[Releases → `v1.0.0`](https://github.com/THiiiRD-v1/the-unburnable-shelf/releases)** as two uncompressed (`ZIP_STORED`) archives:
-* **`Unburnable_Shelf_First_Edition_SinglePlates_001-042.zip`** — All **42** Single-Plate books (`ALB2`).
-* **`Unburnable_Shelf_First_Edition_Flagship_Triptychs_001-010.zip`** — All **30** Flagship 2-of-3 Triptych folios (`ASH2`, 3 paintings per title).
+Because lossless museum-grade PNGs are large binary files, the minted plates live in **[Releases → `v1.0.0`](https://github.com/THiiiRD-v1/the-unburnable-shelf/releases/latest)** as two uncompressed (`ZIP_STORED`) archives:
+- **`Unburnable_Shelf_First_Edition_SinglePlates_001-042.zip`** — All **42** Single-Plate books (`ALB2`).
+- **`Unburnable_Shelf_First_Edition_Flagship_Triptychs_001-010.zip`** — All **30** Flagship 2-of-3 Triptych folios (`ASH2`, 3 paintings per title).
 
 > **Lossless Golden Rule:** Always save `.png` plates to your phone's **Files / Downloads** folder (avoid screenshots, SMS/WhatsApp forwarding, or photo-cloud lossy optimization) so the exact PNG pixel bytes remain untouched. You can verify every plate against [`docs/SHA256SUMS.txt`](docs/SHA256SUMS.txt).
 
 ### 2. Install & Read on Your Phone or Desktop (100% Offline)
 1. Open **[https://thiiird-v1.github.io/the-unburnable-shelf/](https://thiiird-v1.github.io/the-unburnable-shelf/)** (or download `index.html` for a completely air-gapped local copy).
 2. **Install as an offline app:**
-   * **Android (Chrome):** Tap **Install App** in the header (or Chrome menu `⋮` → *Install app*).
-   * **iPhone / iPad (Safari):** Tap **Share → Add to Home Screen**.
+   - **Android (Chrome):** Tap **Install App** in the header (or Chrome menu `⋮` → *Install app*).
+   - **iPhone / iPad (Safari):** Tap **Share → Add to Home Screen**.
 3. Turn on **Airplane Mode** if you want to verify zero network activity:
-   * Go to **Audit → Run 14-Test v4.4 + Raw PNG Self-Test** (`14/14` live on-device verification).
-   * Go to **Unlock**, tap **Pin 1st Ed. Key**, pick **1 Single-Plate PNG** (or **any 2 folios** of a 2-of-3 Triptych), and tap **Unlock & Verify Locally**.
-   * Confirmed plates display **`VERIFIED (PINNED)`** + **`Raw PNG Exact`**, save automatically to your on-device **Pocket Shelf (`IndexedDB`)**, and open in the full-screen e-reader (**OLED Black**, **Obsidian Night**, **Warm Parchment**, **Crisp Paper**, clickable chapters, typeset italics, font scaling, and auto-saved reading progress).
+   - Go to **Audit → Run 14-Test v4.4 + Raw PNG Self-Test** (`14/14` live on-device verification).
+   - Go to **Unlock**, tap **Pin 1st Ed. Key**, pick **1 Single-Plate PNG** (or **any 2 folios** of a 2-of-3 Triptych), and tap **Unlock & Verify Locally**.
+   - Confirmed plates display **`VERIFIED (PINNED)`** + **`Raw PNG Exact`**, save automatically to your on-device **Pocket Shelf (`IndexedDB`)**, and open in the full-screen e-reader (**OLED Black**, **Obsidian Night**, **Warm Parchment**, **Crisp Paper**, clickable chapters, typeset italics, font scaling, and auto-saved reading progress).
 
 ### 3. Command-Line Verification (`Python 3.10+`, Zero Servers)
 
@@ -63,10 +73,15 @@ pip install -r requirements.txt
 python3 -O tests/test_v44_security.py
 
 # Unlock & verify a Single-Plate book under the pinned First Edition publisher key
-python3 -O tools/unlock_card_v44.py plates/single/002_frankenstein_single.png   --trusted-vkey "AEYES-VK-406b3819906b9cd69f8a5a06ec8268172438fbc8938c1755af36cd25c1e44ce3"
+python3 -O tools/unlock_card_v44.py \
+  plates/single/002_frankenstein_single.png \
+  --trusted-vkey "AEYES-VK-406b3819906b9cd69f8a5a06ec8268172438fbc8938c1755af36cd25c1e44ce3"
 
 # Unlock a 2-of-3 Flagship Triptych using ANY 2 of its 3 museum paintings
-python3 -O tools/unlock_card_v44.py   plates/triptychs/009_areopagitica/009_areopagitica_folio_1.png   plates/triptychs/009_areopagitica/009_areopagitica_folio_3.png   --trusted-vkey "AEYES-VK-406b3819906b9cd69f8a5a06ec8268172438fbc8938c1755af36cd25c1e44ce3"
+python3 -O tools/unlock_card_v44.py \
+  plates/triptychs/009_areopagitica/009_areopagitica_folio_1.png \
+  plates/triptychs/009_areopagitica/009_areopagitica_folio_3.png \
+  --trusted-vkey "AEYES-VK-406b3819906b9cd69f8a5a06ec8268172438fbc8938c1755af36cd25c1e44ce3"
 ```
 
 ---
@@ -114,6 +129,9 @@ the-unburnable-shelf/
 ├── apple-touch-icon.png          # iOS Home Screen icon (180x180)
 ├── .nojekyll                     # Ensures GitHub Pages serves static PWA assets verbatim
 ├── catalog.json                  # Complete 42-volume curated First Edition catalog
+├── assets/
+│   ├── unburnable_shelf_hero.png # First Edition visual hero banner (README showcase)
+│   └── how_it_works_triptych.png # 2-of-3 GF(256) Shamir + LSB ±1 architecture diagram
 ├── docs/
 │   ├── UNBURNABLE_SHELF_SPEC.md  # Cryptographic, Shamir, LSB ±1 & v4.4 security specification
 │   ├── AUDIT_REPORT.md           # Full 42-volume / 72-plate PSNR & blind RS-Analysis audit
@@ -135,6 +153,6 @@ the-unburnable-shelf/
 
 ## License & Provenance
 
-* **Software & Tools (`index.html`, `sw.js`, `tools/`, `tests/`):** Released under the **[MIT License](LICENSE)** — Copyright © 2026 Joseph B. Tufano (`THiiiRD-v1`).
-* **Embedded Books:** Verified U.S. Public Domain works (1930 or earlier) with Project Gutenberg trademark headers/footers stripped.
-* **Cover Artwork:** Public Domain / CC0 museum masterpieces via Wikimedia Commons (credited individually in [`docs/ARTWORK_CREDITS.md`](docs/ARTWORK_CREDITS.md)) plus three original CC0 Dracula collector medallions by Joseph B. Tufano (`THiiiRD-v1`).
+- **Software & Tools (`index.html`, `sw.js`, `tools/`, `tests/`):** Released under the **[MIT License](LICENSE)** — Copyright © 2026 Joseph B. Tufano (`THiiiRD-v1`).
+- **Embedded Books:** Verified U.S. Public Domain works (1930 or earlier) with Project Gutenberg trademark headers/footers stripped.
+- **Cover Artwork:** Public Domain / CC0 museum masterpieces via Wikimedia Commons (credited individually in [`docs/ARTWORK_CREDITS.md`](docs/ARTWORK_CREDITS.md)) plus three original CC0 Dracula collector medallions by Joseph B. Tufano (`THiiiRD-v1`).
