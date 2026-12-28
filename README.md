@@ -4,13 +4,14 @@
 
 [![Live Pocket Shelf PWA](https://img.shields.io/badge/Launch%20Pocket%20Shelf-100%25%20Offline%20PWA-d8b25a.svg)](https://thiiird-v1.github.io/the-unburnable-shelf/)
 [![First Edition](https://img.shields.io/badge/First%20Edition-42%20Volumes%20%C2%B7%2072%20Plates-a374ff.svg)](https://github.com/THiiiRD-v1/the-unburnable-shelf/releases/latest)
+[![Core Protocol: ei-eyes-ex](https://img.shields.io/badge/Core%20Protocol-%2Fe%C9%AA%2Feyes%2F%E2%88%83!%20v4.5-6366f1.svg)](https://github.com/THiiiRD-v1/ei-eyes-ex)
 [![Stealth Audit](https://img.shields.io/badge/Blind%20RS--Analysis-1.34%25%20Mean%20%7Cp%7C-3ad29f.svg)](docs/AUDIT_REPORT.md)
 [![PSNR](https://img.shields.io/badge/Visual%20Fidelity-55.54%20dB%20Mean%20PSNR-2563eb.svg)](docs/AUDIT_REPORT.md)
 [![Security Suite](https://img.shields.io/badge/v4.4%20Security%20Tests-27%2F27%20PASS%20(python%20--O)-16a34a.svg)](tests/test_v44_security.py)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![Art & Texts: PD/CC0](https://img.shields.io/badge/Books%20%26%20Art-Public%20Domain%20%2F%20CC0-lightgrey.svg)](docs/ARTWORK_CREDITS.md)
 
-> **Joseph B. Tufano** (`THiiiRD-v1`) · Part of the **`/eɪ/eyes/∃!`** (*For A(eye)s Only*) cryptographic pixel-vault ecosystem · First Edition `v1.0.0` (December 2026)
+> **Joseph B. Tufano** (`THiiiRD-v1`) · Built on the **[`/eɪ/eyes/∃!` (`ei-eyes-ex`)](https://github.com/THiiiRD-v1/ei-eyes-ex)** (*A(eye)s Only*) open cryptographic pixel-vault protocol · First Edition `v1.0.0` (December 2026)
 
 <p align="center">
   <a href="https://thiiird-v1.github.io/the-unburnable-shelf/">
@@ -148,7 +149,16 @@ the-unburnable-shelf/
 ├── LICENSE                       # MIT License (code) + Public Domain / CC0 content notice
 └── README.md
 ```
+---
 
+## Parent Protocol & Full Toolkit (`/eɪ/eyes/∃!`)
+
+**The Unburnable Shelf** is the flagship public-domain library built on **[`/eɪ/eyes/∃!` (`ei-eyes-ex`)](https://github.com/THiiiRD-v1/ei-eyes-ex)** (`v4.5.0`). Visit the core protocol repository for:
+
+- **[Live Offline APACK1 Studio](https://thiiird-v1.github.io/ei-eyes-ex/):** Pack and verify nested multi-file `.md`/`.json` directory trees with evolving Ed25519 hash chains directly in your browser (Pure-JS Raw PNG decoder, zero servers).
+- **Full Cryptographic Suite (`51/51` `python3 -O` tests):** Multi-file `APACK1` bundles, whole-manifest signed Living Portraits (`AEYES_LP_V4.3`), Dual-Key Ghost Vaults (`AGV1` + lossy Dual-DCT `SURVIVOR`), GF(256) Shamir Books (`ALB2`/`ASH2`), and X25519 Elligator2 Dead Drops (`APK2`).
+- **Documentation:** [Unified Open Wire Specification (`AEYES_SPEC.md`)](https://github.com/THiiiRD-v1/ei-eyes-ex/blob/main/docs/AEYES_SPEC.md) and the [7-Page Technical Operations Manual (PDF)](https://github.com/THiiiRD-v1/ei-eyes-ex/blob/main/docs/APACK1_Studio_Technical_Manual.pdf).
+  
 ---
 
 ## License & Provenance
