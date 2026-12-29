@@ -4,14 +4,14 @@
 
 [![Live Pocket Shelf PWA](https://img.shields.io/badge/Launch%20Pocket%20Shelf-100%25%20Offline%20PWA-d8b25a.svg)](https://thiiird-v1.github.io/the-unburnable-shelf/)
 [![First Edition](https://img.shields.io/badge/First%20Edition-42%20Volumes%20%C2%B7%2072%20Plates-a374ff.svg)](https://github.com/THiiiRD-v1/the-unburnable-shelf/releases/latest)
-[![Core Protocol: ei-eyes-ex](https://img.shields.io/badge/Core%20Protocol-%2Fe%C9%AA%2Feyes%2F%E2%88%83!%20v4.5.2-6366f1.svg)](https://github.com/THiiiRD-v1/ei-eyes-ex)
+[![Core Protocol: ei-eyes-ex](https://img.shields.io/badge/Core%20Protocol-%2Fe%C9%AA%2Feyes%2F%E2%88%83!%20v4.5.3-6366f1.svg)](https://github.com/THiiiRD-v1/ei-eyes-ex)
 [![Stealth Audit](https://img.shields.io/badge/Blind%20RS--Analysis-1.34%25%20Mean%20%7Cp%7C-3ad29f.svg)](docs/AUDIT_REPORT.md)
 [![PSNR](https://img.shields.io/badge/Visual%20Fidelity-55.54%20dB%20Mean%20PSNR-2563eb.svg)](docs/AUDIT_REPORT.md)
 [![Security Suite](https://img.shields.io/badge/v4.4%20Security%20Tests-27%2F27%20PASS%20(python%20--O)-16a34a.svg)](tests/test_v44_security.py)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![Art & Texts: PD/CC0](https://img.shields.io/badge/Books%20%26%20Art-Public%20Domain%20%2F%20CC0-lightgrey.svg)](docs/ARTWORK_CREDITS.md)
 
-> **Joseph B. Tufano** (`THiiiRD-v1`) · Built on the **[`/eɪ/eyes/∃!` (`ei-eyes-ex`)](https://github.com/THiiiRD-v1/ei-eyes-ex)** (*For A(eye)s Only*) open cryptographic pixel-vault protocol · First Edition `v1.0.2` (December 2026)
+> **Joseph B. Tufano** (`THiiiRD-v1`) · Built on the **[`/eɪ/eyes/∃!` (`ei-eyes-ex`)](https://github.com/THiiiRD-v1/ei-eyes-ex)** (*For A(eye)s Only*) open cryptographic pixel-vault protocol · First Edition `v1.0.3` (December 2026)
 
 <p align="center">
   <a href="https://thiiird-v1.github.io/the-unburnable-shelf/">
@@ -30,8 +30,8 @@
 
 - **Invisible to the Naked Eye & Blind Steganalysis:** Every book is encrypted, authenticated, and embedded using CSPRNG **LSB Matching (±1)** across museum oil paintings pre-screened through a clean-RS quality gate—achieving **`55.54 dB`** mean PSNR and **`1.34%`** mean blind Fridrich–Goljan–Du RS-Analysis across all 72 minted plates.
 - **2-of-3 Mathematical Museum Triptychs (Flagship Volumes 001–010):** The top ten flagship works are split across **three distinct museum paintings** over **GF(256) Shamir Secret Sharing (`0x11B`)**. Any **2 of the 3** paintings reconstruct the entire novel bit-for-bit; lose, block, or delete any one painting and not a single word is lost. Inspect any single painting alone and mathematically **zero content bits** of the book exist inside it.
-- **Installable Offline Mobile Pocket Reader (iPhone & Android, $0, Zero App Store):** Launch **[The Unburnable Pocket Shelf](https://thiiird-v1.github.io/the-unburnable-shelf/)** (`v4.4.3`) directly from GitHub Pages, tap **Add to Home Screen / Install App**, flip on **Airplane Mode**, and read your saved museum-painting bookshelf forever—powered by a **Pure-JS Raw PNG Decoder** that bypasses mobile `<canvas>` Display-P3 color-space conversion so every pixel LSB decodes bit-exact on both iOS and Android.
-- **Cryptographically Signed & Fail-Closed (`v4.4`):** Every single-plate manifest (`ALB2`) and every triptych folio (`ASH2`) is signed with **RFC 8032 Ed25519** (with small-order point rejection). Pin the First Edition publisher key below to guarantee every word came untouched from the First Edition release.
+- **Installable Offline Mobile Pocket Reader (iPhone & Android, $0, Zero App Store):** Launch **[The Unburnable Pocket Shelf](https://thiiird-v1.github.io/the-unburnable-shelf/)** (`v4.4.4`) directly from GitHub Pages, tap **Add to Home Screen / Install App**, flip on **Airplane Mode**, and read your saved museum-painting bookshelf forever—powered by a **Pure-JS Raw PNG Decoder** that bypasses mobile `<canvas>` Display-P3 color-space conversion so every pixel LSB decodes bit-exact on both iOS and Android.
+- **Cryptographically Signed & Fail-Closed (`v4.4`):** Every single-plate manifest (`ALB2`) and every triptych folio (`ASH2`) is signed with **RFC 8032 Ed25519** (with small-order point rejection). Pin the First Edition publisher key below (confirmed through an independent channel) to verify that the pinned key signed these exact bytes.
 
 <p align="center">
   <img src="assets/how_it_works_triptych.png" alt="How a 2-of-3 Unburnable Museum Triptych Works: ALB2 Seal & Sign -> 3 ASH2 Lossless PNG Folios -> Offline Pure-JS Raw PNG Unlock" width="100%"/>
@@ -125,9 +125,9 @@ Volumes **011–042** span *The Age of Reason*, *The Call of the Wild*, *Uncle T
 
 ```text
 the-unburnable-shelf/
-├── index.html                    # v4.4.3 Offline Pocket Shelf PWA (served live by GitHub Pages)
+├── index.html                    # v4.4.4 Offline Pocket Shelf PWA (served live by GitHub Pages)
 ├── manifest.webmanifest          # iOS & Android Home Screen install manifest
-├── sw.js                         # Offline-first Cache Service Worker (Airplane Mode + OTA updates)
+├── sw.js                         # Scope-isolated offline-first Service Worker (Airplane Mode + shared-origin safe)
 ├── icon-192.png                  # Obsidian & brushed-gold medallion app icon (192x192)
 ├── icon-512.png                  # High-resolution PWA app icon (512x512)
 ├── apple-touch-icon.png          # iOS Home Screen icon (180x180)
@@ -160,10 +160,10 @@ the-unburnable-shelf/
 
 ## Parent Protocol & Full Toolkit (`/eɪ/eyes/∃!`)
 
-**The Unburnable Shelf** is the flagship public-domain preservation library built on **[`/eɪ/eyes/∃!` (`ei-eyes-ex`)](https://github.com/THiiiRD-v1/ei-eyes-ex)** (`v4.5.2`). Visit the core protocol repository for:
+**The Unburnable Shelf** is the flagship public-domain preservation library built on **[`/eɪ/eyes/∃!` (`ei-eyes-ex`)](https://github.com/THiiiRD-v1/ei-eyes-ex)** (`v4.5.3`). Visit the core protocol repository for:
 
 - **[Live Offline APACK1 Studio](https://thiiird-v1.github.io/ei-eyes-ex/):** Pack and verify nested multi-file `.md`/`.json` directory trees with evolving Ed25519 hash chains directly in your browser (Pure-JS Raw PNG Read & Write, zero servers).
-- **Full Cryptographic Suite (`55/55` `python3 -O` tests):** Multi-file `APACK1` bundles, whole-manifest signed Living Portraits (`AEYES_LP_V4.3`), Dual-Key Ghost Vaults (`AGV1` + lossy Dual-DCT `SURVIVOR`), GF(256) Shamir Books (`ALB2`/`ASH2`), and X25519 Elligator2 Dead Drops (`APK2`).
+- **Full Cryptographic Suite (`57/57` `python3 -O` tests):** Multi-file `APACK1` bundles, whole-manifest signed Living Portraits (`AEYES_LP_V4.3`), Dual-Key Ghost Vaults (`AGV1` + lossy Dual-DCT `SURVIVOR`), GF(256) Shamir Books (`ALB2`/`ASH2`), and X25519 Elligator2 Dead Drops (`APK2`).
 - **Documentation:** [Unified Open Wire Specification (`AEYES_SPEC.md`)](https://github.com/THiiiRD-v1/ei-eyes-ex/blob/main/docs/AEYES_SPEC.md) and the [7-Page Technical Operations Manual (PDF)](https://github.com/THiiiRD-v1/ei-eyes-ex/blob/main/docs/APACK1_Studio_Technical_Manual.pdf).
 
 ---
