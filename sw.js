@@ -1,5 +1,5 @@
 /* The Unburnable Pocket Shelf v4.4 — Offline-First Service Worker */
-const CACHE_NAME = "unburnable-pocket-shelf-v442-1";
+const CACHE_NAME = "unburnable-pocket-shelf-v443-1";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
