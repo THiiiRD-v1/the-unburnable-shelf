@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![Art & Texts: PD/CC0](https://img.shields.io/badge/Books%20%26%20Art-Public%20Domain%20%2F%20CC0-lightgrey.svg)](docs/ARTWORK_CREDITS.md)
 
-> **Joseph B. Tufano** (`THiiiRD-v1`) · Built on the **[`/eɪ/eyes/∃!` (`ei-eyes-ex`)](https://github.com/THiiiRD-v1/ei-eyes-ex)** (*A(eye)s Only*) open cryptographic pixel-vault protocol · First Edition `v1.0.0` (December 2026)
+> **Joseph B. Tufano** (`THiiiRD-v1`) · Built on the **[`/eɪ/eyes/∃!` (`ei-eyes-ex`)](https://github.com/THiiiRD-v1/ei-eyes-ex)** (*For A(eye)s Only*) open cryptographic pixel-vault protocol · First Edition `v1.0.1` (December 2026)
 
 <p align="center">
   <a href="https://thiiird-v1.github.io/the-unburnable-shelf/">
@@ -27,11 +27,13 @@
 
 - **Invisible to the Naked Eye & Blind Steganalysis:** Every book is encrypted, authenticated, and embedded using CSPRNG **LSB Matching (±1)** across museum oil paintings pre-screened through a clean-RS quality gate—achieving **`55.54 dB`** mean PSNR and **`1.34%`** mean blind Fridrich–Goljan–Du RS-Analysis across all 72 minted plates.
 - **2-of-3 Mathematical Museum Triptychs (Flagship Volumes 001–010):** The top ten flagship works are split across **three distinct museum paintings** over **GF(256) Shamir Secret Sharing (`0x11B`)**. Any **2 of the 3** paintings reconstruct the entire novel bit-for-bit; lose, block, or delete any one painting and not a single word is lost. Inspect any single painting alone and mathematically **zero content bits** of the book exist inside it.
-- **Installable Offline Mobile Pocket Reader (iPhone & Android, $0, Zero App Store):** Launch **[The Unburnable Pocket Shelf](https://thiiird-v1.github.io/the-unburnable-shelf/)** (`v4.4.1`) directly from GitHub Pages, tap **Add to Home Screen / Install App**, flip on **Airplane Mode**, and read your saved museum-painting bookshelf forever—powered by a **Pure-JS Raw PNG Decoder** that bypasses mobile `<canvas>` Display-P3 color-space conversion so every pixel LSB decodes bit-exact on both iOS and Android.
+- **Installable Offline Mobile Pocket Reader (iPhone & Android, $0, Zero App Store):** Launch **[The Unburnable Pocket Shelf](https://thiiird-v1.github.io/the-unburnable-shelf/)** (`v4.4.2`) directly from GitHub Pages, tap **Add to Home Screen / Install App**, flip on **Airplane Mode**, and read your saved museum-painting bookshelf forever—powered by a **Pure-JS Raw PNG Decoder** that bypasses mobile `<canvas>` Display-P3 color-space conversion so every pixel LSB decodes bit-exact on both iOS and Android.
 - **Cryptographically Signed & Fail-Closed (`v4.4`):** Every single-plate manifest (`ALB2`) and every triptych folio (`ASH2`) is signed with **RFC 8032 Ed25519** (with small-order point rejection). Pin the First Edition publisher key below to guarantee every word came untouched from the First Edition release.
 
 <p align="center">
   <img src="assets/how_it_works_triptych.png" alt="How a 2-of-3 Unburnable Museum Triptych Works: ALB2 Seal & Sign -> 3 ASH2 Lossless PNG Folios -> Offline Pure-JS Raw PNG Unlock" width="100%"/>
+├── samples/
+│   └── 042_the_starry_messenger_single.png # Live 1-tap demo plate (#042 Galileo's Sidereus Nuncius)
 </p>
 
 ---
@@ -56,7 +58,7 @@ Because lossless museum-grade PNGs are large binary files, the minted plates liv
 > **Lossless Golden Rule:** Always save `.png` plates to your phone's **Files / Downloads** folder (avoid screenshots, SMS/WhatsApp forwarding, or photo-cloud lossy optimization) so the exact PNG pixel bytes remain untouched. You can verify every plate against [`docs/SHA256SUMS.txt`](docs/SHA256SUMS.txt).
 
 ### 2. Install & Read on Your Phone or Desktop (100% Offline)
-1. Open **[https://thiiird-v1.github.io/the-unburnable-shelf/](https://thiiird-v1.github.io/the-unburnable-shelf/)** (or download `index.html` for a completely air-gapped local copy).
+1. Open **[https://thiiird-v1.github.io/the-unburnable-shelf/](https://thiiird-v1.github.io/the-unburnable-shelf/)** (or download `index.html` for a completely air-gapped local copy) — tap **Try 1-Tap Demo (#042 Sidereus Nuncius)** right away to watch a bundled lossless painting verify under the pinned First Edition Ed25519 key and open into Galileo's complete book in one click.
 2. **Install as an offline app:**
    - **Android (Chrome):** Tap **Install App** in the header (or Chrome menu `⋮` → *Install app*).
    - **iPhone / iPad (Safari):** Tap **Share → Add to Home Screen**.
@@ -95,7 +97,7 @@ python3 -O tools/unlock_card_v44.py \
 | **Total Lossless PNG Plates** | **`72`** (`42` Single-Plates + `30` Flagship Folios) |
 | **Curated Masterpiece Match Rate** | **`46 / 59`** museum covers (+ `3` original CC0 Dracula medallions) |
 | **Mean Visual Fidelity (PSNR)** | **`55.54 dB`** (min `51.44 dB`) |
-| **Mean Blind RS-Analysis `|p|`** | **`1.34%`** (max `4.70%` across all 72 plates) |
+| **Mean Blind RS-Analysis `\|p\|`** | **`1.34%`** (max `4.70%` across all 72 plates) |
 | **Cryptographic Self-Verification** | **`100% PASS`** (all 42 Single-Plates, all 30 Triptych pairs & all 30 `LOCKED` singletons) |
 | **v4.4 Security Regression Suite** | **`27 / 27 PASS`** under `python3 -O` |
 
@@ -122,7 +124,7 @@ Volumes **011–042** span *The Age of Reason*, *The Call of the Wild*, *Uncle T
 
 ```text
 the-unburnable-shelf/
-├── index.html                    # v4.4.1 Offline Pocket Shelf PWA (served live by GitHub Pages)
+├── index.html                    # v4.4.2 Offline Pocket Shelf PWA (served live by GitHub Pages)
 ├── manifest.webmanifest          # iOS & Android Home Screen install manifest
 ├── sw.js                         # Offline-first Cache Service Worker (Airplane Mode + OTA updates)
 ├── icon-192.png                  # Obsidian & brushed-gold medallion app icon (192x192)
@@ -149,16 +151,17 @@ the-unburnable-shelf/
 ├── LICENSE                       # MIT License (code) + Public Domain / CC0 content notice
 └── README.md
 ```
+
 ---
 
 ## Parent Protocol & Full Toolkit (`/eɪ/eyes/∃!`)
 
-**The Unburnable Shelf** is the flagship public-domain library built on **[`/eɪ/eyes/∃!` (`ei-eyes-ex`)](https://github.com/THiiiRD-v1/ei-eyes-ex)** (`v4.5.0`). Visit the core protocol repository for:
+**The Unburnable Shelf** is the flagship public-domain preservation library built on **[`/eɪ/eyes/∃!` (`ei-eyes-ex`)](https://github.com/THiiiRD-v1/ei-eyes-ex)** (`v4.5`). Visit the core protocol repository for:
 
 - **[Live Offline APACK1 Studio](https://thiiird-v1.github.io/ei-eyes-ex/):** Pack and verify nested multi-file `.md`/`.json` directory trees with evolving Ed25519 hash chains directly in your browser (Pure-JS Raw PNG decoder, zero servers).
 - **Full Cryptographic Suite (`51/51` `python3 -O` tests):** Multi-file `APACK1` bundles, whole-manifest signed Living Portraits (`AEYES_LP_V4.3`), Dual-Key Ghost Vaults (`AGV1` + lossy Dual-DCT `SURVIVOR`), GF(256) Shamir Books (`ALB2`/`ASH2`), and X25519 Elligator2 Dead Drops (`APK2`).
 - **Documentation:** [Unified Open Wire Specification (`AEYES_SPEC.md`)](https://github.com/THiiiRD-v1/ei-eyes-ex/blob/main/docs/AEYES_SPEC.md) and the [7-Page Technical Operations Manual (PDF)](https://github.com/THiiiRD-v1/ei-eyes-ex/blob/main/docs/APACK1_Studio_Technical_Manual.pdf).
-  
+
 ---
 
 ## License & Provenance

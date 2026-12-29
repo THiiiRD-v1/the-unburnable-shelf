@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-<title>The Unburnable Pocket Shelf — v4.4.1 Offline Mobile Reader</title>
+<title>The Unburnable Pocket Shelf — v4.4.2 Offline Mobile Reader</title>
 <style>
 :root {
   --bg: #080b14;
@@ -394,7 +394,7 @@ pre.raw-out.show { display: block; }
     <div class="brand-icon" aria-hidden="true">∃!</div>
     <div class="brand-txt">
       <h1>Unburnable Pocket Shelf</h1>
-      <div class="sub">v4.4.1 Offline Reader &amp; Pixel Vault</div>
+      <div class="sub">v4.4.2 Offline Reader &amp; Pixel Vault</div>
     </div>
   </div>
   <div class="hdr-right">
@@ -415,7 +415,10 @@ pre.raw-out.show { display: block; }
       <div style="font-size:2.2rem;">📚✨</div>
       <h3>Your Pocket Shelf Is Ready</h3>
       <p>Import any lossless <b>.png</b> book plate (or any 2 plates of a 2-of-3 Flagship Triptych) from your phone's <b>Files / Downloads</b>. Books stay saved locally on your device — zero servers, 100% readable in Airplane Mode.</p>
-      <button class="btn" id="btn-empty-add">Unlock Your First PNG Plate</button>
+      <div class="btn-row" style="justify-content:center;margin-top:4px;">
+        <button class="btn" id="btn-demo-shelf" type="button">Try 1-Tap Demo (#042 Sidereus Nuncius)</button>
+        <button class="btn secondary" id="btn-empty-add" type="button">Unlock Your Own PNG Plate</button>
+      </div>
     </div>
 
     <div class="shelf-grid" id="shelf-grid"></div>
@@ -469,6 +472,7 @@ pre.raw-out.show { display: block; }
         <button class="btn full" id="btn-unlock">Unlock &amp; Verify Locally</button>
       </div>
       <div class="btn-row" style="margin-top:8px;">
+        <button class="btn teal small" id="btn-load-sample-042" type="button">Load Sample Plate (#042 Sidereus Nuncius)</button>
         <button class="btn secondary small" id="btn-unlock-clear" type="button">Clear Selected</button>
         <label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;">
           <input type="checkbox" id="chk-autosave" checked /> Auto-save unlocked books to Pocket Shelf
@@ -2059,7 +2063,7 @@ $("btn-save-unlocked-book").onclick = async () => {
 $("btn-copy-raw").onclick = () => { if (lastRawText) navigator.clipboard.writeText(lastRawText); };
 $("btn-download-raw").onclick = () => { if (lastRawBlob) triggerDownload(lastRawBlob, lastRawName); };
 
-$("btn-unlock").onclick = async () => {
+async function runUnlock() {
   if (!unlockFilesList.length) return setStatus("unlock-status", "warn", "Choose at least one lossless .png plate first.");
   const pass = $("unlock-pass").value;
   const rawVk = $("unlock-vkey").value;
@@ -2288,7 +2292,49 @@ $("btn-unlock").onclick = async () => {
   } catch (e) {
     setStatus("unlock-status", "err", "Unlock error: " + e.message);
   }
-};
+}
+$("btn-unlock").onclick = runUnlock;
+
+// --- 1-TAP LIVE SAMPLE PLATE DEMO (#042 GALILEO'S SIDEREUS NUNCIUS) ---
+const SAMPLE_042_URL = "./samples/042_the_starry_messenger_single.png";
+const SAMPLE_042_NAME = "042_the_starry_messenger_single.png";
+let sampleDemoBusy = false;
+async function loadSamplePlate042() {
+  if (sampleDemoBusy) return;
+  sampleDemoBusy = true;
+  const demoBtns = [$("btn-demo-shelf"), $("btn-load-sample-042")].filter(Boolean);
+  demoBtns.forEach(b => { b.disabled = true; });
+  try {
+    switchView("unlock");
+    $("unlock-pass").value = "";
+    $("unlock-manifest").value = "";
+    $("unlock-vkey").value = FIRST_EDITION_VK;
+    updatePinBar();
+    setStatus("unlock-status", "info", "Fetching lossless sample plate #042 (Galileo's Sidereus Nuncius, ~2.0 MB)...");
+    const resp = await fetch(SAMPLE_042_URL, { cache: "default" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} while fetching ${SAMPLE_042_URL}`);
+    const blob = await resp.blob();
+    if (blob.size < 1024) throw new Error("Sample plate response was unexpectedly empty");
+    let sampleFile;
+    try { sampleFile = new File([blob], SAMPLE_042_NAME, { type: "image/png" }); }
+    catch (_) { blob.name = SAMPLE_042_NAME; sampleFile = blob; }
+    unlockFilesList = [sampleFile];
+    renderUnlockChips();
+    await runUnlock();
+  } catch (e) {
+    const isFileProto = (location.protocol === "file:");
+    const hint = isFileProto
+      ? "Local file:// copies block relative fetch() by browser security policy. Open the live GitHub Pages app or pick any .png plate manually above."
+      : "Ensure samples/042_the_starry_messenger_single.png is deployed and you are online for the first demo fetch (once unlocked, it stays saved offline in your Pocket Shelf!).";
+    setStatus("unlock-status", "err", `Could not load sample plate #042 (${e.message}).\n${hint}`);
+  } finally {
+    sampleDemoBusy = false;
+    demoBtns.forEach(b => { b.disabled = false; });
+  }
+}
+$("btn-demo-shelf").onclick = loadSamplePlate042;
+$("btn-load-sample-042").onclick = loadSamplePlate042;
+
 
 // --- VIEW 3: FORGE STUDIO ---
 document.querySelectorAll("#forge-seg button").forEach(btn => {
